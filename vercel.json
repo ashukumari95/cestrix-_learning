@@ -18,6 +18,14 @@
   ],
   "rewrites": [
     {
+      "source": "/api/leads",
+      "destination": "https://cestrix-learning.onrender.com/api/v1/leads"
+    },
+    {
+      "source": "/api/v1/(.*)",
+      "destination": "https://cestrix-learning.onrender.com/api/v1/$1"
+    },
+    {
       "source": "/api/payments/cashfree/create-order",
       "destination": "/api/cashfree-order.js"
     },
