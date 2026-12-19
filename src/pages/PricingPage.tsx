@@ -42,14 +42,14 @@ export const PricingPage: React.FC = () => {
         {
           name: 'Coaching Master Admin Panel',
           desc: 'Central command for Director & Management: fee records, analytics, admissions, staff control & branches',
-          growth: 'Web Browser Panel',
+          growth: 'Web + Android APK',
           pro: 'Web + Android APK',
           enterprise: 'Web + Custom APK'
         },
         {
           name: 'Dedicated Teacher & Parent Panel',
           desc: 'Independent portal & app for teachers to mark attendance, assign DPP/homework, upload notes & live classes with zero fee access',
-          growth: 'Web Portal Only',
+          growth: 'Web + Android APK',
           pro: 'Android APK + Web',
           enterprise: 'Android/iOS APK + Web'
         },
