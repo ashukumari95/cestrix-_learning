@@ -129,13 +129,6 @@ export const PricingPage: React.FC = () => {
             const price = billingCycle === 'YEARLY' ? plan.annualPrice : plan.monthlyPrice
             return (
               <div className="rounded-3xl p-7 sm:p-9 bg-[#F8FAFC] border border-slate-200 flex flex-col shadow-2xs hover:shadow-md transition-all">
-                {/* Top Eyebrow */}
-                <div className="mb-3.5">
-                  <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#009FA8] bg-teal-50 border border-teal-200/80 px-3 py-1 rounded-full">
-                    Free Forever · Web + Staff APKs
-                  </span>
-                </div>
-
                 {/* Title & Subtitle */}
                 <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Growth</h3>
                 <p className="text-sm text-slate-600 mt-2 min-h-[44px] leading-relaxed">
@@ -254,17 +247,6 @@ export const PricingPage: React.FC = () => {
             const price = billingCycle === 'YEARLY' ? plan.annualPrice : plan.monthlyPrice
             return (
               <div className="rounded-3xl p-7 sm:p-9 bg-[#071326] border-2 border-[#009FA8]/70 flex flex-col shadow-2xl text-white relative">
-                {/* Top Eyebrow */}
-                <div className="mb-3.5 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-[#071326] bg-[#00D2D3] px-3 py-1 rounded-full">
-                    <span>★</span>
-                    <span>Most Popular</span>
-                  </span>
-                  <span className="text-xs font-semibold text-[#00D2D3]">
-                    Play Store App + Staff APKs
-                  </span>
-                </div>
-
                 {/* Title & Subtitle */}
                 <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Pro Solutions</h3>
                 <p className="text-sm text-slate-300 mt-2 min-h-[44px] leading-relaxed">
@@ -396,16 +378,8 @@ export const PricingPage: React.FC = () => {
 
           {/* 3. CUSTOM ENTERPRISE PLAN CARD */}
           {(() => {
-            const plan = plans.find(p => p.id === 'custom') || plans.find(p => p.id === 'enterprise') || plans[2]
             return (
               <div className="rounded-3xl p-7 sm:p-9 bg-[#F8FAFC] border border-slate-200 text-slate-900 flex flex-col shadow-2xs hover:shadow-md transition-all">
-                {/* Top Eyebrow */}
-                <div className="mb-3.5">
-                  <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#004098] bg-blue-50 border border-blue-200/80 px-3 py-1 rounded-full">
-                    {plan.badge}
-                  </span>
-                </div>
-
                 {/* Title & Subtitle */}
                 <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Custom</h3>
                 <p className="text-sm text-slate-600 mt-2 min-h-[44px] leading-relaxed">
