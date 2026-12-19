@@ -67,10 +67,10 @@ export const Home: React.FC = () => {
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
-                  to="/pricing"
+                  to="/create-coaching"
                   className="px-6 py-3.5 rounded-xl bg-white text-[#002D62] hover:bg-slate-50 font-extrabold text-sm shadow-xl shadow-black/15 hover:shadow-2xl transition-all flex items-center gap-2 group"
                 >
-                  <span>Try It Free</span>
+                  <span>Start Free</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
 

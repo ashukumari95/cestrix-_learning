@@ -1,35 +1,23 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import { BookDemoModal } from '../components/common/BookDemoModal'
-import { CheckoutModal } from '../components/common/CheckoutModal'
 
 interface DemoModalContextType {
   isOpen: boolean
   plan: string
   openDemoModal: (planName?: string) => void
   closeDemoModal: () => void
-  isCheckoutOpen: boolean
-  checkoutPlan: string
-  openCheckoutModal: (planName?: string) => void
-  closeCheckoutModal: () => void
 }
 
 const DemoModalContext = createContext<DemoModalContextType>({
   isOpen: false,
   plan: '',
   openDemoModal: () => {},
-  closeDemoModal: () => {},
-  isCheckoutOpen: false,
-  checkoutPlan: '',
-  openCheckoutModal: () => {},
-  closeCheckoutModal: () => {}
+  closeDemoModal: () => {}
 })
 
 export const DemoModalProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [plan, setPlan] = useState('')
-
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false)
-  const [checkoutPlan, setCheckoutPlan] = useState('')
 
   const openDemoModal = (planName: string = '') => {
     setPlan(planName)
@@ -40,42 +28,19 @@ export const DemoModalProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setIsOpen(false)
   }
 
-  const openCheckoutModal = (planName: string = 'pro') => {
-    setCheckoutPlan(planName)
-    setIsCheckoutOpen(true)
-  }
-
-  const closeCheckoutModal = () => {
-    setIsCheckoutOpen(false)
-  }
-
-  // Intercept any click on links pointing to /book-demo, plan buy, or checkout
+  // Intercept only explicit /book-demo clicks for quick modal; never intercept /create-coaching or Start Free
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement).closest('a, button')
       if (target) {
-        const text = (target.textContent || '').trim().toLowerCase()
         const href = target.getAttribute('href')
         const to = target.getAttribute('to')
-        const dataAction = target.getAttribute('data-action')
         const targetUrl = href || to
 
-        // Buy Now triggers Checkout Modal
-        if (dataAction === 'buy' || text === 'buy now' || (targetUrl && targetUrl.includes('action=buy'))) {
-          e.preventDefault()
-          e.stopPropagation()
-          let requestedPlan = 'pro'
-          if (targetUrl) {
-            try {
-              const url = new URL(targetUrl, window.location.origin)
-              requestedPlan = url.searchParams.get('plan') || 'pro'
-            } catch {}
-          }
-          openCheckoutModal(requestedPlan)
+        if (targetUrl && targetUrl.startsWith('/create-coaching')) {
           return
         }
 
-        // Demo / Trial triggers Book Demo Modal
         if (targetUrl && (targetUrl.startsWith('/book-demo') || targetUrl.includes('/book-demo?'))) {
           e.preventDefault()
           e.stopPropagation()
@@ -99,19 +64,14 @@ export const DemoModalProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         isOpen,
         plan,
         openDemoModal,
-        closeDemoModal,
-        isCheckoutOpen,
-        checkoutPlan,
-        openCheckoutModal,
-        closeCheckoutModal
+        closeDemoModal
       }}
     >
       {children}
-      <BookDemoModal isOpen={isOpen} onClose={closeDemoModal} initialPlan={plan} />
-      <CheckoutModal
-        isOpen={isCheckoutOpen}
-        onClose={closeCheckoutModal}
-        initialPlan={checkoutPlan}
+      <BookDemoModal
+        isOpen={isOpen}
+        onClose={closeDemoModal}
+        initialPlan={plan}
       />
     </DemoModalContext.Provider>
   )

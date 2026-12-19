@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { 
   Users, Search, Filter, ShieldCheck, 
   Calendar, Phone, Mail, Building2, 
   CheckCircle, Clock, AlertTriangle, 
-  ChevronRight, Lock, RefreshCw
+  ChevronRight, Lock, RefreshCw, LogOut
 } from 'lucide-react'
 
 interface Lead {
@@ -22,15 +22,18 @@ interface Lead {
   internalNotes?: string
 }
 
+const TOKEN_STORAGE_KEY = 'cx_leads_admin_token'
+
 export const LeadsAdminPage: React.FC = () => {
-  // Simple internal security passkey
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [passkey, setPasskey] = useState('')
-  const [authError, setAuthError] = useState(false)
+  const [token, setToken] = useState<string | null>(() => sessionStorage.getItem(TOKEN_STORAGE_KEY))
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [authLoading, setAuthLoading] = useState(false)
+  const [authError, setAuthError] = useState<string | null>(null)
 
   const [leads, setLeads] = useState<Lead[]>([])
-  const [stats, setStats] = useState({ total: 0, new: 0, scheduled: 0, qualified: 0, converted: 0 })
   const [loading, setLoading] = useState(false)
+  const [fetchError, setFetchError] = useState<string | null>(null)
   const [statusFilter, setStatusFilter] = useState<string>('All')
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null)
@@ -45,102 +48,106 @@ export const LeadsAdminPage: React.FC = () => {
     'Lost': 'bg-rose-100 text-rose-800 border-rose-200'
   }
 
-  const fetchLeads = async () => {
+  const handleLogout = useCallback(() => {
+    sessionStorage.removeItem(TOKEN_STORAGE_KEY)
+    setToken(null)
+    setLeads([])
+    setSelectedLead(null)
+  }, [])
+
+  const fetchLeads = useCallback(async () => {
+    if (!token) return
     setLoading(true)
+    setFetchError(null)
     try {
-      const res = await fetch('/api/leads')
+      const res = await fetch('/api/v1/leads', {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+      if (res.status === 401 || res.status === 403) {
+        handleLogout()
+        setAuthError('Session expired or unauthorized. Please sign in with Super Admin credentials.')
+        return
+      }
       const data = await res.json()
-      if (data.success && Array.isArray(data.leads)) {
+      if (res.ok && data.success && Array.isArray(data.leads)) {
         setLeads(data.leads)
-        if (data.stats) setStats(data.stats)
       } else {
-        loadFallbackLeads()
+        setFetchError(data.message || data.error || 'Failed to load leads from server.')
       }
     } catch {
-      loadFallbackLeads()
+      setFetchError('Unable to reach backend server. Please check your connection and try again.')
     } finally {
       setLoading(false)
     }
-  }
-
-  const loadFallbackLeads = () => {
-    const fallback: Lead[] = [
-      {
-        id: 'lead-1',
-        fullName: 'Rajesh Sharma',
-        instituteName: 'Apex IIT-JEE Academy',
-        email: 'rajesh@apexiit.com',
-        phone: '+91 98765 43210',
-        city: 'Kota, Rajasthan',
-        studentsCount: '500-1000',
-        interestedFeatures: ['CBT Tests & Rankings', 'Smart Biometric Attendance', 'White-Label Mobile App'],
-        preferredDemoDate: '2026-10-15',
-        status: 'Demo Scheduled',
-        createdAt: '2026-10-10T09:30:00Z',
-        additionalRequirements: 'Migrating from offline legacy OMR scanner. Needs 650 active students imported.'
-      },
-      {
-        id: 'lead-2',
-        fullName: 'Dr. Anita Desai',
-        instituteName: 'Catalyst Medical & NEET Institute',
-        email: 'dr.anita@catalystneet.org',
-        phone: '+91 98112 34567',
-        city: 'Pune, Maharashtra',
-        studentsCount: '250-500',
-        interestedFeatures: ['Automated Fee Receipts & UPI', 'Parent WhatsApp Updates'],
-        preferredDemoDate: '2026-10-16',
-        status: 'New',
-        createdAt: '2026-10-11T05:15:00Z'
-      },
-      {
-        id: 'lead-3',
-        fullName: 'Vikramaditya Rao',
-        instituteName: 'Horizon Math Pioneers',
-        email: 'v.rao@horizonmath.in',
-        phone: '+91 99001 88223',
-        city: 'Bengaluru, Karnataka',
-        studentsCount: '100-250',
-        interestedFeatures: ['AI Mathematics Doubt Solver', 'Digital LMS & Video Lectures'],
-        preferredDemoDate: '2026-10-18',
-        status: 'Contacted',
-        createdAt: '2026-10-09T14:20:00Z'
-      }
-    ]
-    setLeads(fallback)
-    setStats({ total: 3, new: 1, scheduled: 1, qualified: 0, converted: 0 })
-  }
+  }, [token, handleLogout])
 
   useEffect(() => {
-    if (isAuthenticated) {
+    if (token) {
       fetchLeads()
     }
-  }, [isAuthenticated])
+  }, [token, fetchLeads])
 
-  const handleAuth = (e: React.FormEvent) => {
+  const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Internal access passkey: "cestrix2026" or "admin"
-    if (passkey === 'cestrix2026' || passkey === 'admin' || passkey === 'demo') {
-      setIsAuthenticated(true)
-      setAuthError(false)
-    } else {
-      setAuthError(true)
+    setAuthError(null)
+    if (!email.trim() || !password) {
+      setAuthError('Super Admin email and password are required.')
+      return
+    }
+
+    setAuthLoading(true)
+    try {
+      const res = await fetch('/api/v1/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email.trim(),
+          password,
+          requestedRole: 'SUPER_ADMIN',
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.token || data.user?.role !== 'SUPER_ADMIN') {
+        setAuthError(data.error || 'Invalid Super Admin credentials.')
+        return
+      }
+      sessionStorage.setItem(TOKEN_STORAGE_KEY, data.token)
+      setToken(data.token)
+      setPassword('')
+    } catch {
+      setAuthError('Network error while authenticating with server.')
+    } finally {
+      setAuthLoading(false)
     }
   }
 
   const handleStatusUpdate = async (id: string, newStatus: Lead['status']) => {
+    if (!token) return
     try {
-      await fetch(`/api/leads/${id}`, {
+      const res = await fetch(`/api/v1/leads/${id}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: newStatus })
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ status: newStatus }),
       })
+      if (res.status === 401 || res.status === 403) {
+        handleLogout()
+        return
+      }
+      if (!res.ok) {
+        setFetchError('Failed to update lead status on server.')
+        return
+      }
+      setLeads(prev => prev.map(l => l.id === id ? { ...l, status: newStatus } : l))
+      if (selectedLead && selectedLead.id === id) {
+        setSelectedLead({ ...selectedLead, status: newStatus })
+      }
     } catch {
-      // offline fallback
-    }
-
-    setLeads(prev => prev.map(l => l.id === id ? { ...l, status: newStatus } : l))
-    if (selectedLead && selectedLead.id === id) {
-      setSelectedLead({ ...selectedLead, status: newStatus })
+      setFetchError('Network error while updating lead status.')
     }
   }
 
@@ -153,7 +160,7 @@ export const LeadsAdminPage: React.FC = () => {
     return matchesStatus && matchesSearch
   })
 
-  if (!isAuthenticated) {
+  if (!token) {
     return (
       <div className="py-24 bg-[#F8FAFC] min-h-screen flex items-center justify-center px-4">
         <div className="max-w-md w-full bg-white rounded-3xl border border-slate-200 p-8 shadow-xl text-center">
@@ -163,35 +170,51 @@ export const LeadsAdminPage: React.FC = () => {
 
           <h1 className="text-2xl font-bold text-slate-900">Internal Sales Desk</h1>
           <p className="text-xs text-slate-500 mt-1">
-            Protected internal view for Cestrix demo enquiries and pipeline management.
+            Sign in with your Super Admin account to manage Cestrix demo enquiries.
           </p>
 
-          <form onSubmit={handleAuth} className="mt-6 space-y-4">
+          <form onSubmit={handleAuth} className="mt-6 space-y-3 text-left">
             <div>
+              <label className="block text-[11px] font-semibold text-slate-600 mb-1">Super Admin Email</label>
               <input
-                type="password"
-                placeholder="Enter internal passkey (e.g. admin)"
-                value={passkey}
-                onChange={e => setPasskey(e.target.value)}
+                type="email"
+                required
+                placeholder="admin@cestrixgroup.com"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
                 className="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#173F8A]"
               />
-              {authError && (
-                <div className="text-[11px] text-rose-600 mt-1.5 font-medium">
-                  Invalid passkey. (Hint: Use "admin" or "demo")
-                </div>
-              )}
             </div>
+
+            <div>
+              <label className="block text-[11px] font-semibold text-slate-600 mb-1">Password</label>
+              <input
+                type="password"
+                required
+                placeholder="••••••••"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                className="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#173F8A]"
+              />
+            </div>
+
+            {authError && (
+              <div className="text-[11px] text-rose-600 font-medium bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+                {authError}
+              </div>
+            )}
 
             <button
               type="submit"
-              className="w-full py-2.5 bg-[#173F8A] text-white rounded-xl text-xs font-bold hover:bg-[#0f2c61] transition-all"
+              disabled={authLoading}
+              className="w-full py-2.5 bg-[#173F8A] text-white rounded-xl text-xs font-bold hover:bg-[#0f2c61] transition-all disabled:opacity-60"
             >
-              Access Sales CRM
+              {authLoading ? 'Signing in...' : 'Sign In to Sales CRM'}
             </button>
           </form>
 
           <p className="text-[10px] text-slate-400 mt-4">
-            Lead information is private and strictly restricted from public indexing.
+            Authenticated via JWT Super Admin session.
           </p>
         </div>
       </div>
@@ -215,15 +238,30 @@ export const LeadsAdminPage: React.FC = () => {
             </p>
           </div>
 
-          <button
-            onClick={fetchLeads}
-            disabled={loading}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-xs"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            <span>Refresh Leads</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={fetchLeads}
+              disabled={loading}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-xs"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+              <span>Refresh Leads</span>
+            </button>
+            <button
+              onClick={handleLogout}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-rose-600 hover:bg-rose-50 shadow-xs"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Logout</span>
+            </button>
+          </div>
         </div>
+
+        {fetchError && (
+          <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+            {fetchError}
+          </div>
+        )}
 
         {/* Stats Row */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">

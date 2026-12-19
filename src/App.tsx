@@ -9,6 +9,7 @@ import { PricingPage } from './pages/PricingPage'
 import { AboutPage } from './pages/AboutPage'
 import { ContactPage } from './pages/ContactPage'
 import { BookDemoPage } from './pages/BookDemoPage'
+import { CreateCoachingPage } from './pages/CreateCoachingPage'
 import { LeadsAdminPage } from './pages/LeadsAdminPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { TermsPage } from './pages/TermsPage'
@@ -64,6 +65,7 @@ export function App() {
               <Route path="/case-study" element={<Navigate to="/case-studies" replace />} />
               <Route path="/features-comparison" element={<Navigate to="/compare" replace />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/create-coaching" element={<CreateCoachingPage />} />
               <Route path="/book-demo" element={<BookDemoPage />} />
               <Route path="/admin/leads" element={<LeadsAdminPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />

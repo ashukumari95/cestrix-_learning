@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 import {
   Check, CheckCircle2, ArrowRight, Building2,
   ChevronDown, Star, DollarSign, Award,
-  Lock, Laptop, BookOpen, Layers, ShieldCheck,
-  Globe, Gift, Headset, Smartphone, Users
+  Lock, Laptop, BookOpen, Layers,
+  Globe, Gift, Headset
 } from 'lucide-react'
 
 import { PRICING_PLANS } from '../data/pricingData'
@@ -12,7 +12,7 @@ import { SchemaMarkup } from '../components/seo/SchemaMarkup'
 import { useDemoModal } from '../context/DemoModalContext'
 
 export const PricingPage: React.FC = () => {
-  const { openDemoModal, openCheckoutModal } = useDemoModal()
+  const { openDemoModal } = useDemoModal()
   const [billingCycle, setBillingCycle] = useState<'MONTHLY' | 'YEARLY'>('YEARLY')
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0)
 
@@ -26,24 +26,24 @@ export const PricingPage: React.FC = () => {
       a: 'Zero percent. Cestrix charges 0% platform commission across all plans. Tuition fees collected via direct UPI or desk cash have zero charges. For online debit/credit card payments via gateway, standard bank MDR (~1.9%) applies and settles 100% directly into your registered bank account.'
     },
     {
-      q: 'Are students and campus branches really unlimited?',
-      a: 'Yes! All Cestrix plans include unlimited students and unlimited campus branches. You can enroll as many students and manage as many branch centers as you need without extra per-student or per-branch charges.'
+      q: 'What are the student, branch, and staff limits across plans?',
+      a: 'Starter (₹0 Free Forever) includes up to 50 active students, 1 campus branch, 2 staff logins, 500 MB storage (5 MB max/file), and 25,000 AI tokens/month. Growth supports up to 1,000 active students, 3 branches, 15 staff logins, 15 GB storage (20 MB max/file), and 500,000 AI tokens/month. Institute (Custom) offers unlimited students, branches, and staff logins with 100 GB+ storage and 2,000,000 AI tokens/month.'
     },
     {
       q: 'Do teachers have a dedicated portal, and can they see our coaching fee collections?',
-      a: 'Zero fee leak guarantee. Cestrix provides a dedicated Teacher & Parent Panel (Web Portal on Growth; Dedicated Android APK + Web Portal on Pro) strictly separated from your coaching finances. Teachers can schedule classes, mark attendance, share study notes, evaluate tests, and assign homework—with zero access to student fee collections, cash ledgers, profit reports, or bank settings.'
+      a: 'Zero fee leak guarantee. Cestrix provides a dedicated Teacher & Parent Panel strictly separated from your coaching finances. Teachers can schedule classes, mark attendance, share study notes, evaluate tests, and assign homework—with zero access to student fee collections, cash ledgers, profit reports, or bank settings.'
     },
     {
       q: 'Can we conduct Live Interactive Classes on Cestrix?',
-      a: 'Yes! Cestrix integrates directly with Zoom and Google Meet across all plans. Teachers can schedule and launch live interactive classes with one tap from the teacher app or web portal. Students join directly inside their student portal or mobile app without needing external links, and Cestrix charges zero extra per-hour fees.'
+      a: 'Yes! Cestrix integrates directly with Zoom and Google Meet across all plans. Teachers can schedule and launch live interactive classes with one tap from the teacher portal. Students join directly inside their student portal or mobile app without needing external links, and Cestrix charges zero extra per-hour fees.'
     },
     {
-      q: 'Growth aur Pro plan me panels aur app ka kya difference hai?',
-      a: 'Growth plan me coaching operate karne ke liye Admin & Teacher Web Panels milte hain (PC/Laptop browser se complete coaching chala sakte hain) jisme student mobile app shamil nahi hai (students web portal se access karte hain). Pro Solutions plan me aapko staff ke liye dedicated Android APKs (Admin APK + Teacher APK) milte hain aur aapke coaching ke naam se branded Student Mobile App Google Play Store par live publish ki jaati hai!'
+      q: 'What is the difference between Starter (Free Forever) and Growth?',
+      a: 'Starter is 100% Free Forever for up to 50 active students, 1 branch, 2 staff logins, 500 MB storage, and a coaching website carrying a subtle "Powered by Cestrix Learning" badge. Growth unlocks 1,000 active students, 3 branches, 15 staff logins, 15 GB storage, 500,000 AI tokens/month, custom domain connection (yourcoaching.com), and removes all Cestrix badges from your website and fee receipts.'
     },
     {
-      q: 'How much video can we upload with 15 GB, 35 GB, and 100 GB+ storage?',
-      a: '15 GB holds ~150 hours of HD lectures, 35 GB holds ~350 hours, and 100 GB+ holds ~1,000+ hours. In addition, you get unlimited free streaming by embedding unlisted YouTube videos directly into batches without consuming your plan’s private cloud storage.'
+      q: 'How much storage and max file size is included per plan?',
+      a: 'Starter includes 500 MB cloud storage (5 MB max/file), Growth includes 15 GB cloud storage (20 MB max/file), and Institute includes 100 GB cloud storage (50 MB max/file, with custom org-level overrides). You can also embed unlisted YouTube videos directly into batches without consuming your private cloud storage.'
     },
     {
       q: 'Are there extra charges for WhatsApp notifications?',
@@ -84,7 +84,7 @@ export const PricingPage: React.FC = () => {
           Choose the plan that fits <span className="text-[#004098]">your coaching.</span>
         </h1>
         <p className="mt-3 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
-          Start free with Growth, or scale with your own branded Play Store app.
+          Start free forever on Starter, upgrade to Growth when you scale, or go custom with Institute.
         </p>
 
         {/* ── Centered Billing Pill Switcher ── */}
@@ -93,13 +93,16 @@ export const PricingPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setBillingCycle('YEARLY')}
-              className={`px-6 py-2 rounded-full font-bold text-xs sm:text-sm transition-all cursor-pointer ${
+              className={`px-6 py-2 rounded-full font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-1.5 ${
                 billingCycle === 'YEARLY'
                   ? 'bg-[#004098] text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900 font-medium'
               }`}
             >
-              Annually (Save 2 Months)
+              <span>Yearly</span>
+              <span className={`text-[10px] px-2 py-0.5 rounded-full ${billingCycle === 'YEARLY' ? 'bg-teal-400/25 text-teal-100' : 'bg-teal-50 text-[#009FA8]'}`}>
+                Save 20%
+              </span>
             </button>
             <button
               type="button"
@@ -114,146 +117,98 @@ export const PricingPage: React.FC = () => {
             </button>
           </div>
           <p className="text-xs text-slate-500">
-            0% platform commission across all plans · Unlimited students &amp; branches included.
+            0% platform commission across all plans · Transparent limits with instant upgrade anytime.
           </p>
         </div>
       </section>
 
-      {/* ── Section 2: 3 Structured Pricing Cards (Gemini Layout + Cestrix Colors) ── */}
+      {/* ── Section 2: 3 Structured Pricing Cards ── */}
       <section className="pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
 
-          {/* 1. GROWTH PLAN CARD */}
+          {/* 1. STARTER PLAN CARD (Free Forever) */}
           {(() => {
-            const plan = plans.find(p => p.id === 'growth') || plans[0]
-            const price = billingCycle === 'YEARLY' ? plan.annualPrice : plan.monthlyPrice
+            const plan = plans.find(p => p.id === 'starter') || plans[0]
             return (
               <div className="rounded-3xl p-7 sm:p-9 bg-[#F8FAFC] border border-slate-200 flex flex-col shadow-2xs hover:shadow-md transition-all">
-                {/* Title & Subtitle */}
-                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Growth</h3>
+                <div className="flex items-center justify-between mb-2">
+                  <span className={plan.badgeClass + ' text-[11px] uppercase tracking-wider px-3 py-1 rounded-full'}>
+                    {plan.badge}
+                  </span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">{plan.name}</h3>
                 <p className="text-sm text-slate-600 mt-2 min-h-[44px] leading-relaxed">
-                  Complete coaching management on web &amp; staff Android APKs with zero monthly cost.
+                  {plan.subtitle}
                 </p>
 
-                {/* Price Block */}
                 <div className="mt-6 min-h-[84px]">
                   <div className="flex items-baseline gap-2">
                     <span className="text-5xl sm:text-[54px] font-black text-emerald-600 tracking-tight leading-none">
-                      {price === 0 ? 'Free' : `₹${price.toLocaleString()}`}
+                      Free
                     </span>
                     <span className="text-sm text-slate-500 font-semibold">
                       ₹0/month
                     </span>
                   </div>
                   <p className="text-xs sm:text-[13px] text-slate-500 mt-2">
-                    100% free forever · No credit card required
+                    Free Forever · No credit card required
                   </p>
                 </div>
 
-                {/* CTA Right Below Price */}
                 <div className="mt-5 mb-6 space-y-2.5">
-                  <button
-                    type="button"
-                    onClick={() => openDemoModal('growth')}
-                    className="w-full py-3.5 rounded-full bg-[#004098] hover:bg-[#003070] text-white font-bold text-sm sm:text-base text-center shadow-sm transition-all cursor-pointer"
+                  <Link
+                    to="/create-coaching"
+                    className="block w-full py-3.5 rounded-full bg-[#004098] hover:bg-[#003070] text-white font-bold text-sm sm:text-base text-center shadow-sm transition-all"
                   >
                     Get Started Free
-                  </button>
+                  </Link>
                   <button
                     type="button"
-                    onClick={() => openDemoModal('growth')}
+                    onClick={() => openDemoModal('starter')}
                     className="w-full py-2.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm text-center transition-all cursor-pointer"
                   >
                     Book a Live Demo
                   </button>
                 </div>
 
-                {/* Included Header */}
                 <div className="flex items-center gap-2 py-3.5 border-t border-slate-200/80 text-sm font-bold text-slate-800">
                   <CheckCircle2 size={17} className="text-[#009FA8] shrink-0" />
-                  <span>What&apos;s included in Growth:</span>
+                  <span>Starter Limits &amp; Features:</span>
                 </div>
 
-                {/* Grouped Feature Blocks */}
-                <div className="space-y-5 pt-2 text-sm">
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-2">
-                      <Laptop size={17} className="text-[#004098] shrink-0" />
-                      <span>Admin &amp; Staff Panels</span>
-                    </div>
-                    <ul className="space-y-2 text-slate-600 pl-0.5 text-[13.5px] sm:text-sm">
-                      <li className="flex items-start gap-2.5">
-                        <Check size={16} className="text-[#009FA8] stroke-[2.75] shrink-0 mt-0.5" />
-                        <span>Coaching Master Admin (Web + Android APK)</span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <Check size={16} className="text-[#009FA8] stroke-[2.75] shrink-0 mt-0.5" />
-                        <span>Teacher &amp; Parent Panel (Web + Android APK)</span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <Check size={16} className="text-[#009FA8] stroke-[2.75] shrink-0 mt-0.5" />
-                        <span>Multi-staff role permissions &amp; unlimited students/branches</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
-                      <Globe size={17} className="text-[#004098] shrink-0" />
-                      <span>Website &amp; Admissions CRM</span>
-                    </div>
-                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
-                      Branded public portal (<span className="font-semibold text-slate-800">yourname.cestrix.com</span>) with walk-in inquiry &amp; lead tracking.
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
-                      <BookOpen size={17} className="text-[#004098] shrink-0" />
-                      <span>Exams, Classes &amp; Records</span>
-                    </div>
-                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
-                      Daily attendance, QR ID &amp; certificate generator, batch timetables, Zoom/Meet live classes, CBT exams, OMR sheets &amp; archived student records.
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
-                      <DollarSign size={17} className="text-[#004098] shrink-0" />
-                      <span>Fees &amp; WhatsApp Reminders</span>
-                    </div>
-                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
-                      0% platform commission, Direct UPI + PG, discount coupons &amp; 1-Click WhatsApp Reminder.
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
-                      <Layers size={17} className="text-[#004098] shrink-0" />
-                      <span>Cloud Storage</span>
-                    </div>
-                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
-                      15 GB encrypted cloud storage (~150 hrs lectures) across notes, tests &amp; recordings.
-                    </p>
-                  </div>
-                </div>
+                <ul className="space-y-2.5 pt-2 text-[13.5px] sm:text-sm text-slate-700">
+                  {plan.features.map((feat, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <Check size={16} className="text-[#009FA8] stroke-[2.75] shrink-0 mt-0.5" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )
           })()}
 
-          {/* 2. PRO SOLUTIONS PLAN CARD (Signature Dark Navy + Teal/Cyan) */}
+          {/* 2. GROWTH PLAN CARD (Most Popular) */}
           {(() => {
-            const plan = plans.find(p => p.id === 'pro') || plans[1]
+            const plan = plans.find(p => p.id === 'growth') || plans[1]
             const price = billingCycle === 'YEARLY' ? plan.annualPrice : plan.monthlyPrice
             return (
               <div className="rounded-3xl p-7 sm:p-9 bg-[#071326] border-2 border-[#009FA8]/70 flex flex-col shadow-2xl text-white relative">
-                {/* Title & Subtitle */}
-                <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Pro Solutions</h3>
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+                  <span className="bg-[#009FA8] text-white font-extrabold text-[11px] px-4 py-1 rounded-full uppercase tracking-wider shadow-lg">
+                    ★ MOST POPULAR
+                  </span>
+                </div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="bg-white/10 text-[#00D2D3] border border-white/10 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                    {plan.badge}
+                  </span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{plan.name}</h3>
                 <p className="text-sm text-slate-300 mt-2 min-h-[44px] leading-relaxed">
-                  Your own branded Student Mobile App on Google Play Store + automated coaching suite.
+                  {plan.subtitle}
                 </p>
 
-                {/* Price Block */}
                 <div className="mt-6 min-h-[84px]">
                   <div className="flex items-baseline gap-2">
                     {billingCycle === 'YEARLY' && (
@@ -270,142 +225,77 @@ export const PricingPage: React.FC = () => {
                   </div>
                   <p className="text-xs sm:text-[13px] text-[#00D2D3] font-medium mt-2">
                     {billingCycle === 'YEARLY'
-                      ? 'Paid annually · ₹9,599 Play Store setup waived'
-                      : 'Paid monthly · One-time ₹9,599 app setup fee'}
+                      ? 'Billed yearly (Save 20%) · Custom domain & badge-free'
+                      : 'Billed monthly · Switch to yearly to save 20%'}
                   </p>
                 </div>
 
-                {/* CTA Right Below Price */}
                 <div className="mt-5 mb-6 space-y-2.5">
-                  <button
-                    type="button"
-                    onClick={() => openCheckoutModal('pro')}
-                    className="w-full py-3.5 rounded-full bg-[#009FA8] hover:bg-[#00878F] text-white font-extrabold text-sm sm:text-base text-center shadow-lg transition-all cursor-pointer"
+                  <Link
+                    to="/create-coaching?intent=upgrade_growth"
+                    className="block w-full py-3.5 rounded-full bg-[#009FA8] hover:bg-[#00878F] text-white font-extrabold text-sm sm:text-base text-center shadow-lg transition-all"
                   >
-                    Buy Now
-                  </button>
+                    Start Free &amp; Upgrade
+                  </Link>
                   <button
                     type="button"
-                    onClick={() => openDemoModal('pro')}
+                    onClick={() => openDemoModal('growth')}
                     className="w-full py-2.5 rounded-full border border-white/25 hover:bg-white/10 text-white font-semibold text-xs sm:text-sm text-center transition-all cursor-pointer"
                   >
-                    Try It Free
+                    Book a Live Demo
                   </button>
                 </div>
 
-                {/* Included Header */}
                 <div className="flex items-center gap-2 py-3.5 border-t border-slate-700/80 text-sm font-bold text-[#00D2D3]">
                   <CheckCircle2 size={17} className="text-[#00D2D3] shrink-0" />
-                  <span>Everything in Growth, and:</span>
+                  <span>Everything in Starter, plus:</span>
                 </div>
 
-                {/* Grouped Feature Blocks */}
-                <div className="space-y-5 pt-2 text-sm">
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-white mb-2">
-                      <Smartphone size={17} className="text-[#00D2D3] shrink-0" />
-                      <span>Your Branded Play Store App</span>
-                    </div>
-                    <ul className="space-y-2 text-slate-200 pl-0.5 text-[13.5px] sm:text-sm">
-                      <li className="flex items-start gap-2.5">
-                        <Check size={16} className="text-[#00D2D3] stroke-[2.75] shrink-0 mt-0.5" />
-                        <span>Dedicated Student App published on Google Play Store</span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <Check size={16} className="text-[#00D2D3] stroke-[2.75] shrink-0 mt-0.5" />
-                        <span>In-app encrypted offline lecture downloads</span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <Check size={16} className="text-[#00D2D3] stroke-[2.75] shrink-0 mt-0.5" />
-                        <span>Admin, Teacher &amp; Parent Android APKs</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-white mb-1">
-                      <Globe size={17} className="text-[#00D2D3] shrink-0" />
-                      <span>Custom Domain Website</span>
-                    </div>
-                    <p className="text-[13.5px] sm:text-sm text-slate-300 leading-relaxed pl-[26px]">
-                      Connect your own domain (<span className="font-semibold text-white">yourcoaching.com</span>) with course storefront.
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-white mb-1">
-                      <ShieldCheck size={17} className="text-[#00D2D3] shrink-0" />
-                      <span>Biometric Sync &amp; Staff Controls</span>
-                    </div>
-                    <p className="text-[13.5px] sm:text-sm text-slate-300 leading-relaxed pl-[26px]">
-                      Fingerprint/face biometric machine attendance sync &amp; granular zero-fee-leak staff permissions.
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-white mb-1">
-                      <Award size={17} className="text-[#00D2D3] shrink-0" />
-                      <span>AI Doubt Solver &amp; Analytics</span>
-                    </div>
-                    <p className="text-[13.5px] sm:text-sm text-slate-300 leading-relaxed pl-[26px]">
-                      Student photo-snap AI doubt solver, Error Notebook &amp; rank percentile analytics.
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-white mb-1">
-                      <Users size={17} className="text-[#00D2D3] shrink-0" />
-                      <span>Automation &amp; VIP Support</span>
-                    </div>
-                    <p className="text-[13.5px] sm:text-sm text-slate-300 leading-relaxed pl-[26px]">
-                      Auto WhatsApp Reminder + App Push notifications with priority dedicated support.
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-white mb-1">
-                      <Layers size={17} className="text-[#00D2D3] shrink-0" />
-                      <span>Cloud Storage</span>
-                    </div>
-                    <p className="text-[13.5px] sm:text-sm text-slate-300 leading-relaxed pl-[26px]">
-                      35 GB encrypted cloud storage (~350 hrs of HD lectures).
-                    </p>
-                  </div>
-                </div>
+                <ul className="space-y-2.5 pt-2 text-[13.5px] sm:text-sm text-slate-200">
+                  {plan.features.map((feat, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <Check size={16} className="text-[#00D2D3] stroke-[2.75] shrink-0 mt-0.5" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )
           })()}
 
-          {/* 3. CUSTOM ENTERPRISE PLAN CARD */}
+          {/* 3. INSTITUTE PLAN CARD (Custom Pricing) */}
           {(() => {
+            const plan = plans.find(p => p.id === 'custom') || plans[2]
             return (
               <div className="rounded-3xl p-7 sm:p-9 bg-[#F8FAFC] border border-slate-200 text-slate-900 flex flex-col shadow-2xs hover:shadow-md transition-all">
-                {/* Title & Subtitle */}
-                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Custom</h3>
+                <div className="flex items-center justify-between mb-2">
+                  <span className={plan.badgeClass + ' text-[11px] uppercase tracking-wider px-3 py-1 rounded-full'}>
+                    {plan.badge}
+                  </span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">{plan.name}</h3>
                 <p className="text-sm text-slate-600 mt-2 min-h-[44px] leading-relaxed">
-                  Custom APKs, iOS apps &amp; dedicated infrastructure for multi-campus coaching networks.
+                  {plan.subtitle}
                 </p>
 
-                {/* Price Block */}
                 <div className="mt-6 min-h-[84px]">
                   <div className="flex items-baseline gap-2">
                     <span className="text-4xl sm:text-[42px] font-black text-slate-900 tracking-tight leading-none">
-                      Custom Quote
+                      Custom Pricing
                     </span>
                   </div>
                   <p className="text-xs sm:text-[13px] text-slate-500 mt-2.5">
-                    Tailored to your campus size, branches &amp; custom modules
+                    Unlimited students, branches &amp; white-label mobile app
                   </p>
                 </div>
 
-                {/* CTA Right Below Price */}
                 <div className="mt-5 mb-6 space-y-2.5">
                   <button
                     type="button"
                     onClick={() => openDemoModal('custom')}
                     className="w-full py-3.5 rounded-full bg-slate-900 hover:bg-black text-white font-bold text-sm sm:text-base text-center shadow-sm transition-all cursor-pointer"
                   >
-                    Contact Enterprise
+                    Contact Sales
                   </button>
                   <button
                     type="button"
@@ -416,71 +306,19 @@ export const PricingPage: React.FC = () => {
                   </button>
                 </div>
 
-                {/* Included Header */}
                 <div className="flex items-center gap-2 py-3.5 border-t border-slate-200/80 text-sm font-bold text-[#004098]">
                   <CheckCircle2 size={17} className="text-[#004098] shrink-0" />
-                  <span>Everything in Pro Solutions, and:</span>
+                  <span>Everything in Growth, plus:</span>
                 </div>
 
-                {/* Grouped Feature Blocks */}
-                <div className="space-y-5 pt-2 text-sm">
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-2">
-                      <Smartphone size={17} className="text-[#004098] shrink-0" />
-                      <span>Android + Apple iOS Suite</span>
-                    </div>
-                    <ul className="space-y-2 text-slate-600 pl-0.5 text-[13.5px] sm:text-sm">
-                      <li className="flex items-start gap-2.5">
-                        <Check size={16} className="text-[#004098] stroke-[2.75] shrink-0 mt-0.5" />
-                        <span>Play Store Android App + Apple App Store iOS App</span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <Check size={16} className="text-[#004098] stroke-[2.75] shrink-0 mt-0.5" />
-                        <span>Custom APKs for multi-branch admins &amp; faculty</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
-                      <Globe size={17} className="text-[#004098] shrink-0" />
-                      <span>Free Custom Domain Included</span>
-                    </div>
-                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
-                      Complimentary <span className="font-semibold text-slate-800">.com / .in</span> domain with centralized multi-campus web portals.
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
-                      <DollarSign size={17} className="text-[#004098] shrink-0" />
-                      <span>Custom Payment Gateway (T+0)</span>
-                    </div>
-                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
-                      Connect your own Razorpay, Cashfree, or PayU account for direct same-day bank settlement.
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
-                      <Building2 size={17} className="text-[#004098] shrink-0" />
-                      <span>Franchise Control &amp; 24/7 SLA</span>
-                    </div>
-                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
-                      Multi-campus hierarchy, custom ERP/API integrations, and a dedicated account manager.
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
-                      <Layers size={17} className="text-[#004098] shrink-0" />
-                      <span>Scalable Cloud Storage</span>
-                    </div>
-                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
-                      Dedicated CDN bandwidth with 100 GB to Multi-TB scalable lecture storage.
-                    </p>
-                  </div>
-                </div>
+                <ul className="space-y-2.5 pt-2 text-[13.5px] sm:text-sm text-slate-700">
+                  {plan.features.map((feat, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <Check size={16} className="text-[#004098] stroke-[2.75] shrink-0 mt-0.5" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )
           })()}
@@ -712,15 +550,15 @@ export const PricingPage: React.FC = () => {
               Ready to upgrade your coaching institute?
             </h2>
             <p className="mt-4 text-sm sm:text-base text-blue-100/90 leading-relaxed max-w-xl mx-auto">
-              Try it free today. Unlimited students, unlimited branches, and all the tools you need to grow your academy.
+              Start free on Starter in 60 seconds and upgrade seamlessly as your coaching institute scales.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
-                to="/book-demo?plan=pro"
+                to="/create-coaching"
                 className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-[#0F172A] font-extrabold text-sm shadow-lg transition-all flex items-center justify-center gap-2"
               >
-                <span>Try It Free</span>
+                <span>Start Free</span>
                 <ArrowRight size={16} />
               </Link>
               <Link

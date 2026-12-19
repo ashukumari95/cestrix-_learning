@@ -10,6 +10,10 @@ import {
 } from 'lucide-react'
 import cestrixLogo from '../../assets/logo1.png'
 
+const ADMIN_LOGIN_URL = `${(
+  import.meta.env.VITE_ADMIN_PANEL_URL || 'https://admin.cestrixgroup.com'
+).replace(/\/+$/, '')}/login`
+
 const featureCategories = [
   {
     title: 'Admissions & Growth',
@@ -264,13 +268,25 @@ export const Navbar: React.FC = () => {
               </nav>
             </div>
 
-            {/* 3. RIGHT: Desktop Actions (Substantial, prominent) */}
-            <div className="hidden lg:flex items-center flex-1 justify-end gap-3.5">
+            {/* 3. RIGHT: Desktop Actions (Login + Secondary Book Demo + Primary Start Free) */}
+            <div className="hidden lg:flex items-center flex-1 justify-end gap-2.5">
+              <a
+                href={ADMIN_LOGIN_URL}
+                className="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-[#004098] rounded-full hover:bg-slate-100 transition-colors"
+              >
+                Login
+              </a>
               <Link
                 to="/book-demo"
-                className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-bold text-white bg-[#002D62] hover:bg-[#050B14] rounded-full shadow-md hover:shadow-lg transition-all group"
+                className="px-4 py-2 text-sm font-semibold text-slate-700 border border-slate-300 hover:border-slate-400 hover:bg-slate-50 rounded-full transition-colors"
               >
-                <span>Book a Demo</span>
+                Book Demo
+              </Link>
+              <Link
+                to="/create-coaching"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-bold text-white bg-[#004098] hover:bg-[#002D62] rounded-full shadow-md hover:shadow-lg transition-all group"
+              >
+                <span>Start Free</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>
@@ -278,10 +294,10 @@ export const Navbar: React.FC = () => {
             {/* Mobile Menu Button */}
             <div className="lg:hidden flex items-center gap-2">
               <Link
-                to="/book-demo"
-                className="px-4 py-2 text-xs font-bold text-white bg-[#002D62] rounded-full"
+                to="/create-coaching"
+                className="px-4 py-2 text-xs font-bold text-white bg-[#004098] rounded-full"
               >
-                Book Demo
+                Start Free
               </Link>
 
               <button
@@ -433,12 +449,27 @@ export const Navbar: React.FC = () => {
 
             <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
               <Link 
-                to="/book-demo"
+                to="/create-coaching"
                 onClick={() => setIsOpen(false)}
-                className="w-full py-2.5 text-center text-sm font-semibold text-white bg-[#002D62] rounded-full hover:bg-[#050B14]"
+                className="w-full py-2.5 text-center text-sm font-bold text-white bg-[#004098] rounded-full hover:bg-[#002D62]"
               >
-                Book a Free Demo
+                Start Free
               </Link>
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={ADMIN_LOGIN_URL}
+                  className="py-2 text-center text-sm font-semibold text-slate-700 border border-slate-300 rounded-full hover:bg-slate-50"
+                >
+                  Login
+                </a>
+                <Link 
+                  to="/book-demo"
+                  onClick={() => setIsOpen(false)}
+                  className="py-2 text-center text-sm font-semibold text-slate-700 border border-slate-300 rounded-full hover:bg-slate-50"
+                >
+                  Book Demo
+                </Link>
+              </div>
             </div>
           </div>
         )}

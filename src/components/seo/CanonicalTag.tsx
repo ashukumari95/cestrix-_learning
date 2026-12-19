@@ -39,6 +39,10 @@ const STATIC_ROUTE_SEO: Record<string, RouteSeo> = {
     title: 'Contact Us & Direct Enterprise Desk — Cestrix Learning',
     description: 'Connect with Cestrix institutional consultation team. Reach out via phone at +91 77650 16973 or email info@cestrixgroup.com for instant onboarding.'
   },
+  '/create-coaching': {
+    title: 'Start Free — Launch Your Coaching Institute Portal | Cestrix Learning',
+    description: 'Create your coaching website, Admin Panel, and Student App access for free in under 60 seconds with OTP verification and zero credit card required.'
+  },
   '/book-demo': {
     title: 'Book Free 10-Minute Live Demo — Cestrix Learning',
     description: "Schedule a personalized 10-minute live demo of Cestrix Coaching Management Software tailored to your institute's batches, exams, and student size."

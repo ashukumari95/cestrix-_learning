@@ -39,19 +39,19 @@ export const HeroSection: React.FC = () => {
           {/* Action CTAs */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              to="/book-demo"
+              to="/create-coaching"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-base font-semibold text-white bg-[#173F8A] hover:bg-[#0f2c61] rounded-xl shadow-lg shadow-[#173F8A]/25 hover:shadow-xl hover:shadow-[#173F8A]/30 transition-all group"
             >
-              <span>Book a Free Demo</span>
+              <span>Start Free</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
 
-            <a
-              href="#showcase"
+            <Link
+              to="/book-demo"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl shadow-xs hover:border-slate-300 transition-all"
             >
-              <span>Explore the Platform</span>
-            </a>
+              <span>Book a Live Demo</span>
+            </Link>
           </div>
 
           {/* Subtle Trust Indicators */}

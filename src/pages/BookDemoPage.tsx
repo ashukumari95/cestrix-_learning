@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
-import { CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
+import { CheckCircle2, AlertCircle, Loader2, MessageCircle } from 'lucide-react'
 
 export const BookDemoPage: React.FC = () => {
   const [searchParams] = useSearchParams()
@@ -54,19 +54,22 @@ export const BookDemoPage: React.FC = () => {
         })
       }
 
-      const data = await res.json()
+      const data = await res.json().catch(() => ({}))
       if (res.ok && data.success) {
         setSubmitted(true)
       } else {
-        setError(data.message || 'Failed to submit demo request. Please check your details and try again.')
+        setError(data.message || 'Could not submit your demo request right now. Please try again or reach us directly on WhatsApp.')
       }
     } catch {
-      // Optimistic completion for static hosting
-      setSubmitted(true)
+      setError('Unable to connect to the server. Please retry or message us directly on WhatsApp below.')
     } finally {
       setLoading(false)
     }
   }
+
+  const whatsappFallbackUrl = `https://wa.me/917765016973?text=${encodeURIComponent(
+    `Hi Cestrix Team! I would like to book a live demo.${name ? ` Name: ${name.trim()}` : ''}${instituteName ? `, Institute: ${instituteName.trim()}` : ''}${phone ? `, Phone: ${phone.trim()}` : ''}${city ? `, City: ${city.trim()}` : ''}${defaultPlan ? `, Plan: ${defaultPlan.toUpperCase()}` : ''}`
+  )}`
 
   return (
     <div className="min-h-[85vh] bg-slate-900/60 flex items-center justify-center p-4 sm:p-6 py-16">
@@ -106,9 +109,20 @@ export const BookDemoPage: React.FC = () => {
             </div>
 
             {error && (
-              <div className="mb-3 p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-600 text-xs flex items-center gap-2">
-                <AlertCircle size={14} className="shrink-0" />
-                <span>{error}</span>
+              <div className="mb-3 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs space-y-2">
+                <div className="flex items-start gap-2">
+                  <AlertCircle size={14} className="shrink-0 mt-0.5" />
+                  <span>{error}</span>
+                </div>
+                <a
+                  href={whatsappFallbackUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs shadow-xs transition-colors"
+                >
+                  <MessageCircle size={14} />
+                  <span>Book Instantly on WhatsApp</span>
+                </a>
               </div>
             )}
 
