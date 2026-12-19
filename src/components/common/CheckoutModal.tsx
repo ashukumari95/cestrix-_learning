@@ -16,11 +16,9 @@ interface CheckoutModalProps {
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   isOpen,
   onClose,
-  initialPlan = 'growth'
+  initialPlan = 'pro'
 }) => {
-  const [selectedPlan, setSelectedPlan] = useState<'growth' | 'pro'>(
-    initialPlan === 'pro' ? 'pro' : 'growth'
-  )
+  const selectedPlan = 'pro'
   const [billingCycle, setBillingCycle] = useState<'YEARLY' | 'MONTHLY'>('YEARLY')
 
   // Buyer Info
@@ -37,11 +35,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [showUpiFallback, setShowUpiFallback] = useState(false)
 
   useEffect(() => {
-    if (initialPlan === 'pro') {
-      setSelectedPlan('pro')
-    } else {
-      setSelectedPlan('growth')
-    }
     setPaymentSuccess(null)
     setError(null)
     setShowUpiFallback(false)
@@ -64,15 +57,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   if (!isOpen) return null
 
-  // Pricing Calculations
+  // Pricing Calculations (Growth is free; checkout applies to Pro Solutions)
   const isYearly = billingCycle === 'YEARLY'
-  const basePrice = isYearly
-    ? selectedPlan === 'growth'
-      ? 17988
-      : 28788
-    : selectedPlan === 'growth'
-    ? 1999
-    : 2999
+  const basePrice = isYearly ? 28788 : 2999
 
   const gstAmount = Math.round(basePrice * 0.18)
   const totalAmount = basePrice + gstAmount
@@ -138,7 +125,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           customerName: name.trim(),
           customerEmail: email.trim(),
           customerPhone: phone.trim(),
-          planName: selectedPlan === 'growth' ? 'Growth' : 'Pro Solutions',
+          planName: 'Pro Solutions',
           billingCycle
         })
       })
@@ -153,7 +140,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             customerName: name.trim(),
             customerEmail: email.trim(),
             customerPhone: phone.trim(),
-            planName: selectedPlan === 'growth' ? 'Growth' : 'Pro Solutions',
+            planName: 'Pro Solutions',
             billingCycle
           })
         })
@@ -190,7 +177,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             setPaymentSuccess({
               orderId: orderData.order_id,
               amount: totalAmount,
-              plan: selectedPlan === 'growth' ? 'Growth Plan' : 'Pro Solutions Plan'
+              plan: 'Pro Solutions Plan'
             })
           }
         })
@@ -343,30 +330,15 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </p>
             </div>
 
-            {/* Plan Switcher Pills */}
-            <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mb-4 border border-slate-200">
-              <button
-                type="button"
-                onClick={() => setSelectedPlan('growth')}
-                className={`py-2 px-3 rounded-lg text-xs font-bold transition-all ${
-                  selectedPlan === 'growth'
-                    ? 'bg-white text-[#004098] shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                Growth (Web Panels)
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedPlan('pro')}
-                className={`py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1 ${
-                  selectedPlan === 'pro'
-                    ? 'bg-[#009FA8] text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
+            {/* Selected Paid Plan Banner */}
+            <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#009FA8]/10 rounded-xl mb-4 border border-[#009FA8]/30">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#004098]">
                 <span>★ Pro Solutions</span>
-              </button>
+                <span className="text-[10px] font-medium text-slate-600">(Play Store App + Staff APKs)</span>
+              </div>
+              <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                Growth is Free
+              </span>
             </div>
 
             {/* Billing Switcher (Yearly / Monthly) */}

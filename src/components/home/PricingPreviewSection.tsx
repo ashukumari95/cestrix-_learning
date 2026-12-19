@@ -64,7 +64,32 @@ export const PricingPreviewSection: React.FC = () => {
                   </p>
 
                   <div className={`my-4 py-3 border-y ${isPro ? 'border-slate-800' : 'border-slate-100'}`}>
-                    {plan.annualPrice > 0 ? (
+                    {plan.isEnterprise ? (
+                      <>
+                        <div className="flex items-baseline gap-1">
+                          <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                            Custom Quote
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-slate-400 font-medium mt-1">
+                          Tailored to your campus size & branches
+                        </div>
+                      </>
+                    ) : plan.annualPrice === 0 && plan.monthlyPrice === 0 ? (
+                      <>
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="text-3xl sm:text-4xl font-extrabold text-emerald-600 tracking-tight">
+                            Free
+                          </span>
+                          <span className="text-xs font-semibold text-slate-500">
+                            (₹0/mo)
+                          </span>
+                        </div>
+                        <div className="text-[11px] font-semibold mt-1 text-[#009FA8]">
+                          100% Free Forever · No Credit Card Required
+                        </div>
+                      </>
+                    ) : (
                       <>
                         <div className="flex items-baseline gap-1">
                           <span
@@ -80,17 +105,6 @@ export const PricingPreviewSection: React.FC = () => {
                         </div>
                         <div className={`text-[11px] font-semibold mt-1 ${isPro ? 'text-[#00D2D3]' : 'text-[#009FA8]'}`}>
                           Billed Annually · ₹{plan.monthlyPrice.toLocaleString()}/mo on monthly
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        <div className="flex items-baseline gap-1">
-                          <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                            Custom Quote
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-slate-400 font-medium mt-1">
-                          Tailored to your campus size & branches
                         </div>
                       </>
                     )}

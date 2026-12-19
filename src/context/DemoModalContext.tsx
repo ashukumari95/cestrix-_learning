@@ -40,7 +40,7 @@ export const DemoModalProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setIsOpen(false)
   }
 
-  const openCheckoutModal = (planName: string = 'growth') => {
+  const openCheckoutModal = (planName: string = 'pro') => {
     setCheckoutPlan(planName)
     setIsCheckoutOpen(true)
   }
@@ -64,11 +64,11 @@ export const DemoModalProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         if (dataAction === 'buy' || text === 'buy now' || (targetUrl && targetUrl.includes('action=buy'))) {
           e.preventDefault()
           e.stopPropagation()
-          let requestedPlan = 'growth'
+          let requestedPlan = 'pro'
           if (targetUrl) {
             try {
               const url = new URL(targetUrl, window.location.origin)
-              requestedPlan = url.searchParams.get('plan') || 'growth'
+              requestedPlan = url.searchParams.get('plan') || 'pro'
             } catch {}
           }
           openCheckoutModal(requestedPlan)

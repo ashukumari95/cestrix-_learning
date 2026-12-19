@@ -450,27 +450,54 @@ export const PricingPage: React.FC = () => {
                   </p>
 
                   <div className="mt-5 mb-3">
-                    {billingCycle === 'YEARLY' && (
-                      <span className="text-xs text-slate-400 font-medium line-through block mb-1">
-                        ₹1,999/month
-                      </span>
-                    )}
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-5xl sm:text-6xl font-black text-slate-900 tracking-tight">
-                        ₹{price.toLocaleString()}
-                      </span>
-                      <div className="text-xs text-slate-500 font-medium leading-tight">
-                        <span>/month</span>
-                        <span className="block text-[11px] text-slate-400">
-                          {billingCycle === 'YEARLY' ? 'paid annually' : 'paid monthly'}
+                    {price === 0 ? (
+                      <>
+                        <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full mb-2">
+                          Free Forever
                         </span>
-                      </div>
-                    </div>
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="text-5xl sm:text-6xl font-black text-emerald-600 tracking-tight">
+                            Free
+                          </span>
+                          <div className="text-xs text-slate-500 font-medium leading-tight">
+                            <span>₹0/month</span>
+                            <span className="block text-[11px] text-slate-400">
+                              no credit card needed
+                            </span>
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        {billingCycle === 'YEARLY' && (
+                          <span className="text-xs text-slate-400 font-medium line-through block mb-1">
+                            ₹{plan.monthlyPrice.toLocaleString()}/month
+                          </span>
+                        )}
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="text-5xl sm:text-6xl font-black text-slate-900 tracking-tight">
+                            ₹{price.toLocaleString()}
+                          </span>
+                          <div className="text-xs text-slate-500 font-medium leading-tight">
+                            <span>/month</span>
+                            <span className="block text-[11px] text-slate-400">
+                              {billingCycle === 'YEARLY' ? 'paid annually' : 'paid monthly'}
+                            </span>
+                          </div>
+                        </div>
+                      </>
+                    )}
                   </div>
 
                   {/* Highlight Info Box (like reference image) */}
                   <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 flex items-center justify-between mb-6">
-                    <span>{billingCycle === 'YEARLY' ? 'Min. Billed ₹17,988/Year · ₹0 Setup Fee' : 'Monthly Flexible Billing · No Lock-in'}</span>
+                    <span>
+                      {price === 0
+                        ? '100% Free Forever · ₹0 Setup Fee · No Lock-in'
+                        : billingCycle === 'YEARLY'
+                        ? `Min. Billed ₹${(plan.annualPrice * 12).toLocaleString()}/Year · ₹0 Setup Fee`
+                        : 'Monthly Flexible Billing · No Lock-in'}
+                    </span>
                   </div>
 
                   {/* Diff Tag Header */}
@@ -537,17 +564,17 @@ export const PricingPage: React.FC = () => {
                 <div className="space-y-2.5">
                   <button
                     type="button"
-                    onClick={() => openCheckoutModal('growth')}
+                    onClick={() => openDemoModal('growth')}
                     className="w-full py-3.5 rounded-xl bg-[#004098] hover:bg-[#003070] text-white font-bold text-sm text-center shadow-sm block transition-all cursor-pointer"
                   >
-                    Buy Now
+                    Get Started Free
                   </button>
                   <button
                     type="button"
                     onClick={() => openDemoModal('growth')}
                     className="w-full py-3 rounded-xl border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-bold text-sm text-center block transition-all cursor-pointer"
                   >
-                    Try It Free
+                    Book a Live Demo
                   </button>
                 </div>
               </div>
@@ -850,17 +877,21 @@ export const PricingPage: React.FC = () => {
               {/* Growth Column */}
               <div className="col-span-2 px-2">
                 <h4 className="font-bold text-base text-slate-900">Growth</h4>
-                <p className="text-[11px] text-slate-500 mt-0.5">
-                  ₹{billingCycle === 'YEARLY' ? plans[0].annualPrice : plans[0].monthlyPrice}/mo
+                <p className="text-[11px] font-bold text-emerald-600 mt-0.5">
+                  {plans[0].annualPrice === 0 && plans[0].monthlyPrice === 0
+                    ? 'Free (₹0/mo)'
+                    : `₹${billingCycle === 'YEARLY' ? plans[0].annualPrice : plans[0].monthlyPrice}/mo`}
                 </p>
                 <p className="text-[10px] text-slate-400 mb-3">
-                  {billingCycle === 'YEARLY' ? 'paid annually' : 'paid monthly'}
+                  {plans[0].annualPrice === 0 && plans[0].monthlyPrice === 0
+                    ? 'free forever'
+                    : billingCycle === 'YEARLY' ? 'paid annually' : 'paid monthly'}
                 </p>
                 <Link
                   to="/book-demo?plan=growth"
                   className="px-4 py-1.5 rounded-lg bg-slate-900 hover:bg-black text-white text-xs font-bold inline-block shadow-2xs transition-all"
                 >
-                  Buy Now
+                  Start Free
                 </Link>
               </div>
 
