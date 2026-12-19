@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Check, CheckCircle2, XCircle, ArrowRight, Building2,
+  Check, CheckCircle2, ArrowRight, Building2,
   ChevronDown, Star, DollarSign, Award,
   Lock, Laptop, BookOpen, Layers, ShieldCheck,
   Globe, Gift, Headset, Smartphone, Users
@@ -16,123 +16,8 @@ export const PricingPage: React.FC = () => {
   const [billingCycle, setBillingCycle] = useState<'MONTHLY' | 'YEARLY'>('YEARLY')
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0)
 
-  // 4 Enterprise-Grade Transparent SaaS Plans (Single Source of Truth)
+  // 3 Transparent SaaS Plans (Single Source of Truth)
   const plans = PRICING_PLANS
-
-  // Unified Feature Comparison Matrix (Zero Duplicates, Formstack Clean Design)
-  const comparisonSections = [
-    {
-      category: 'Academic Operations & Coaching ERP',
-      icon: Building2,
-      items: [
-        {
-          name: 'Student Mobile App (Play Store)',
-          desc: 'Dedicated branded mobile application for students published on Google Play Store',
-          growth: false,
-          pro: 'Your Play Store App',
-          enterprise: 'Play Store + iOS App'
-        },
-        {
-          name: 'Website & Domain',
-          desc: 'Branded public portal with course listings and online admission inquiry forms',
-          growth: 'yourname.cestrix.com',
-          pro: 'yourcoaching.com',
-          enterprise: 'yourcoaching.com (Domain Included)'
-        },
-        {
-          name: 'Coaching Master Admin Panel',
-          desc: 'Central command for Director & Management: fee records, analytics, admissions, staff control & branches',
-          growth: 'Web + Android APK',
-          pro: 'Web + Android APK',
-          enterprise: 'Web + Custom APK'
-        },
-        {
-          name: 'Dedicated Teacher & Parent Panel',
-          desc: 'Independent portal & app for teachers to mark attendance, assign DPP/homework, upload notes & live classes with zero fee access',
-          growth: 'Web + Android APK',
-          pro: 'Android APK + Web',
-          enterprise: 'Android/iOS APK + Web'
-        },
-        {
-          name: 'Role-Based Staff Permissions',
-          desc: 'Role separation for Admin, Faculty, Accountant, and Counselor to protect financial privacy and fee records',
-          growth: 'Multi-Staff Access',
-          pro: 'Granular Permissions',
-          enterprise: 'Custom Hierarchy'
-        },
-        {
-          name: 'Unlimited Students',
-          desc: 'No student caps or per-seat penalties; grow freely without surprise charges',
-          growth: true,
-          pro: true,
-          enterprise: true
-        },
-        {
-          name: 'Unlimited Branches',
-          desc: 'Manage all branch locations and classrooms under one unified admin dashboard',
-          growth: true,
-          pro: true,
-          enterprise: true
-        },
-        {
-          name: 'Walk-In Inquiry & Lead CRM',
-          desc: 'Track offline walk-in student inquiries, follow-up callbacks, and admission pipeline',
-          growth: true,
-          pro: true,
-          enterprise: true
-        },
-        {
-          name: 'Attendance & QR ID Cards',
-          desc: 'Daily attendance tracking, faculty check-in, and printable student ID cards',
-          growth: true,
-          pro: true,
-          enterprise: true
-        },
-        {
-          name: 'Biometric Attendance Sync',
-          desc: 'Real-time sync with fingerprint and facial recognition biometric machines',
-          growth: false,
-          pro: true,
-          enterprise: true
-        },
-        {
-          name: 'Batch Scheduling & Timetables',
-          desc: 'Manage morning/evening shifts with automatic classroom conflict alerts',
-          growth: true,
-          pro: true,
-          enterprise: true
-        },
-        {
-          name: 'Student ID & Certificate Generator',
-          desc: '1-click generation of printable student ID cards with QR barcodes and course completion certificates',
-          growth: true,
-          pro: true,
-          enterprise: true
-        },
-        {
-          name: 'Archived Student Records',
-          desc: 'Retain historical student fee receipts, academic marks, and certificates for free',
-          growth: true,
-          pro: true,
-          enterprise: true
-        },
-        {
-          name: 'App Push & WhatsApp Alerts',
-          desc: 'Automated real-time attendance alerts and fee due reminders to parents via App & WhatsApp',
-          growth: '1-Click WhatsApp Reminder',
-          pro: 'Auto WhatsApp Reminder + App Push',
-          enterprise: 'Auto WhatsApp Reminder + App Push'
-        },
-        {
-          name: 'Discount Coupons & Promo Codes',
-          desc: 'Create custom promo codes (e.g. DIWALI50, NEET2026) with flat or percentage discounts for course sales',
-          growth: true,
-          pro: true,
-          enterprise: true
-        }
-      ]
-    }
-  ]
 
   // Frequently Asked Questions
   const faqs = [
@@ -314,7 +199,7 @@ export const PricingPage: React.FC = () => {
                       </li>
                       <li className="flex items-start gap-2">
                         <Check size={14} className="text-[#009FA8] stroke-[2.75] shrink-0 mt-0.5" />
-                        <span>Unlimited students &amp; unlimited branches</span>
+                        <span>Multi-staff role permissions &amp; unlimited students/branches</span>
                       </li>
                     </ul>
                   </div>
@@ -332,10 +217,10 @@ export const PricingPage: React.FC = () => {
                   <div>
                     <div className="flex items-center gap-2 font-bold text-slate-900 mb-1">
                       <BookOpen size={15} className="text-[#004098] shrink-0" />
-                      <span>Exams, Classes &amp; Attendance</span>
+                      <span>Exams, Classes &amp; Records</span>
                     </div>
                     <p className="text-slate-600 leading-relaxed pl-6">
-                      Daily attendance, QR ID cards, batch timetables, Zoom/Meet live classes, CBT exam simulator &amp; OMR sheets.
+                      Daily attendance, QR ID &amp; certificate generator, batch timetables, Zoom/Meet live classes, CBT exams, OMR sheets &amp; archived student records.
                     </p>
                   </div>
 
@@ -627,196 +512,9 @@ export const PricingPage: React.FC = () => {
           })()}
 
         </div>
-
-        {/* Quick helper link to jump down to comparison */}
-        <div className="mt-8 text-center">
-          <a
-            href="#compare"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#173F8A] hover:text-blue-800 transition-colors bg-blue-50/80 hover:bg-blue-100/80 px-4 py-2 rounded-full border border-blue-200/60"
-          >
-            <span>Compare all features side-by-side in the detailed matrix</span>
-            <ChevronDown size={15} />
-          </a>
-        </div>
       </section>
 
-      {/* ── Section 3: Formstack-Style "Compare Features" Table (Image 3) ── */}
-      <section id="compare" className="py-20 bg-white border-t border-slate-200 scroll-mt-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* Header & Toggle */}
-          <div className="mb-12">
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-slate-900 tracking-tight">
-              Compare Features
-            </h2>
-            
-            <div className="mt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div className="inline-flex items-center p-1 bg-slate-100 rounded-full border border-slate-200 shadow-2xs">
-                <button
-                  type="button"
-                  onClick={() => setBillingCycle('YEARLY')}
-                  className={`px-5 py-2 rounded-full font-bold text-xs sm:text-sm transition-all ${
-                    billingCycle === 'YEARLY'
-                      ? 'bg-[#101828] text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 font-medium'
-                  }`}
-                >
-                  Annually
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setBillingCycle('MONTHLY')}
-                  className={`px-5 py-2 rounded-full font-bold text-xs sm:text-sm transition-all ${
-                    billingCycle === 'MONTHLY'
-                      ? 'bg-[#101828] text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 font-medium'
-                  }`}
-                >
-                  Monthly
-                </button>
-              </div>
-
-              <div className="text-xs text-slate-500 font-medium">
-                * All plans include <strong className="text-slate-900">Unlimited Students & Branches</strong> with zero extra fees
-              </div>
-            </div>
-          </div>
-
-          {/* Formstack Clean Table Container */}
-          <div className="border-t border-slate-200">
-            {/* Sticky Table Header (Growth, Pro Solutions, Custom) */}
-            <div className="grid grid-cols-10 py-6 border-b border-slate-200 text-center items-end bg-white">
-              <div className="col-span-4 text-left font-bold text-slate-400 uppercase text-xs tracking-wider">
-                Capabilities
-              </div>
-
-              {/* Growth Column */}
-              <div className="col-span-2 px-2">
-                <h4 className="font-bold text-base text-slate-900">Growth</h4>
-                <p className="text-[11px] font-bold text-emerald-600 mt-0.5">
-                  {plans[0].annualPrice === 0 && plans[0].monthlyPrice === 0
-                    ? 'Free (₹0/mo)'
-                    : `₹${billingCycle === 'YEARLY' ? plans[0].annualPrice : plans[0].monthlyPrice}/mo`}
-                </p>
-                <p className="text-[10px] text-slate-400 mb-3">
-                  {plans[0].annualPrice === 0 && plans[0].monthlyPrice === 0
-                    ? 'free forever'
-                    : billingCycle === 'YEARLY' ? 'paid annually' : 'paid monthly'}
-                </p>
-                <Link
-                  to="/book-demo?plan=growth"
-                  className="px-4 py-1.5 rounded-lg bg-slate-900 hover:bg-black text-white text-xs font-bold inline-block shadow-2xs transition-all"
-                >
-                  Start Free
-                </Link>
-              </div>
-
-              {/* Pro Column */}
-              <div className="col-span-2 px-2">
-                <h4 className="font-bold text-base text-[#004098]">Pro Solutions</h4>
-                <p className="text-[11px] text-slate-500 mt-0.5">
-                  ₹{billingCycle === 'YEARLY' ? plans[1].annualPrice : plans[1].monthlyPrice}/mo
-                </p>
-                <p className="text-[10px] text-slate-400 mb-3">
-                  {billingCycle === 'YEARLY' ? 'paid annually' : 'paid monthly'}
-                </p>
-                <Link
-                  to="/book-demo?plan=pro"
-                  className="px-4 py-1.5 rounded-lg bg-[#004098] hover:bg-[#00337A] text-white text-xs font-bold inline-block shadow-2xs transition-all"
-                >
-                  Buy Now
-                </Link>
-              </div>
-
-              {/* Custom Column */}
-              <div className="col-span-2 px-2">
-                <h4 className="font-bold text-base text-slate-900">Custom</h4>
-                <p className="text-[11px] text-slate-500 mt-0.5">
-                  Custom Quote
-                </p>
-                <p className="text-[10px] text-slate-400 mb-3">Tailored to Scale</p>
-                <Link
-                  to="/book-demo?plan=custom"
-                  className="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-black text-white text-xs font-bold inline-block shadow-2xs transition-all"
-                >
-                  Contact Enterprise
-                </Link>
-              </div>
-            </div>
-
-            {/* Unified Feature Matrix by Category (Zero Duplicates, Formstack Clean Design) */}
-            <div className="divide-y divide-slate-200">
-              {comparisonSections.map((sec, secIdx) => {
-                const SecIcon = sec.icon
-                return (
-                  <div key={secIdx}>
-                    <div className="bg-slate-50 px-4 py-3 flex items-center gap-2 border-y border-slate-200 text-slate-900 font-extrabold text-xs sm:text-sm">
-                      <SecIcon size={16} className="text-[#004098]" />
-                      <span>{sec.category}</span>
-                    </div>
-
-                    <div className="divide-y divide-slate-100">
-                      {sec.items.map((item, itemIdx) => (
-                        <div
-                          key={itemIdx}
-                          className="grid grid-cols-10 py-3.5 px-2 text-xs items-center hover:bg-slate-50/60 transition-colors"
-                        >
-                          <div className="col-span-4 pr-3">
-                            <span className="font-semibold text-slate-900 block text-xs sm:text-sm">
-                              {item.name}
-                            </span>
-                            <span className="text-[11px] text-slate-500 hidden sm:block mt-0.5">
-                              {item.desc}
-                            </span>
-                          </div>
-
-                          <div className="col-span-2 text-center text-slate-700 font-medium">
-                            {typeof item.growth === 'boolean' ? (
-                              item.growth ? (
-                                <CheckCircle2 className="w-5 h-5 text-[#009FA8] mx-auto" />
-                              ) : (
-                                <XCircle className="w-5 h-5 text-slate-300 mx-auto" />
-                              )
-                            ) : (
-                              <span className="text-slate-800 font-bold">{item.growth}</span>
-                            )}
-                          </div>
-
-                          <div className="col-span-2 text-center text-slate-700 font-medium">
-                            {typeof item.pro === 'boolean' ? (
-                              item.pro ? (
-                                <CheckCircle2 className="w-5 h-5 text-[#004098] mx-auto" />
-                              ) : (
-                                <XCircle className="w-5 h-5 text-slate-300 mx-auto" />
-                              )
-                            ) : (
-                              <span className="text-[#004098] font-bold">{item.pro}</span>
-                            )}
-                          </div>
-
-                          <div className="col-span-2 text-center text-slate-700 font-medium">
-                            {typeof item.enterprise === 'boolean' ? (
-                              item.enterprise ? (
-                                <CheckCircle2 className="w-5 h-5 text-slate-900 mx-auto" />
-                              ) : (
-                                <XCircle className="w-5 h-5 text-slate-300 mx-auto" />
-                              )
-                            ) : (
-                              <span className="text-slate-900 font-bold">{item.enterprise}</span>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Section 4: Social Proof & Trusted Institutes ── */}
+      {/* ── Section 3: Social Proof & Trusted Institutes ── */}
       <section className="py-12 border-y border-slate-100 bg-slate-50/50">
         <div className="max-w-6xl mx-auto px-4 text-center">
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-6">
