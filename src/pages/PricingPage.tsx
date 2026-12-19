@@ -120,126 +120,126 @@ export const PricingPage: React.FC = () => {
       </section>
 
       {/* ── Section 2: 3 Structured Pricing Cards (Gemini Layout + Cestrix Colors) ── */}
-      <section className="pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch max-w-6xl mx-auto">
+      <section className="pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
 
           {/* 1. GROWTH PLAN CARD */}
           {(() => {
             const plan = plans.find(p => p.id === 'growth') || plans[0]
             const price = billingCycle === 'YEARLY' ? plan.annualPrice : plan.monthlyPrice
             return (
-              <div className="rounded-3xl p-6 sm:p-7 bg-[#F8FAFC] border border-slate-200 flex flex-col shadow-2xs hover:shadow-md transition-all">
+              <div className="rounded-3xl p-7 sm:p-9 bg-[#F8FAFC] border border-slate-200 flex flex-col shadow-2xs hover:shadow-md transition-all">
                 {/* Top Eyebrow */}
-                <div className="mb-3">
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#009FA8] bg-teal-50 border border-teal-200/80 px-2.5 py-0.5 rounded-full">
+                <div className="mb-3.5">
+                  <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#009FA8] bg-teal-50 border border-teal-200/80 px-3 py-1 rounded-full">
                     Free Forever · Web + Staff APKs
                   </span>
                 </div>
 
                 {/* Title & Subtitle */}
-                <h3 className="text-2xl font-bold text-slate-900 tracking-tight">Growth</h3>
-                <p className="text-xs text-slate-600 mt-1.5 min-h-[36px] leading-relaxed">
+                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Growth</h3>
+                <p className="text-sm text-slate-600 mt-2 min-h-[44px] leading-relaxed">
                   Complete coaching management on web &amp; staff Android APKs with zero monthly cost.
                 </p>
 
                 {/* Price Block */}
-                <div className="mt-5 min-h-[76px]">
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-4xl sm:text-5xl font-black text-emerald-600 tracking-tight">
+                <div className="mt-6 min-h-[84px]">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-5xl sm:text-[54px] font-black text-emerald-600 tracking-tight leading-none">
                       {price === 0 ? 'Free' : `₹${price.toLocaleString()}`}
                     </span>
-                    <span className="text-xs text-slate-500 font-semibold">
+                    <span className="text-sm text-slate-500 font-semibold">
                       ₹0/month
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-1.5">
+                  <p className="text-xs sm:text-[13px] text-slate-500 mt-2">
                     100% free forever · No credit card required
                   </p>
                 </div>
 
                 {/* CTA Right Below Price */}
-                <div className="mt-4 mb-5 space-y-2">
+                <div className="mt-5 mb-6 space-y-2.5">
                   <button
                     type="button"
                     onClick={() => openDemoModal('growth')}
-                    className="w-full py-3 rounded-full bg-[#004098] hover:bg-[#003070] text-white font-bold text-sm text-center shadow-sm transition-all cursor-pointer"
+                    className="w-full py-3.5 rounded-full bg-[#004098] hover:bg-[#003070] text-white font-bold text-sm sm:text-base text-center shadow-sm transition-all cursor-pointer"
                   >
                     Get Started Free
                   </button>
                   <button
                     type="button"
                     onClick={() => openDemoModal('growth')}
-                    className="w-full py-2 rounded-full border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs text-center transition-all cursor-pointer"
+                    className="w-full py-2.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm text-center transition-all cursor-pointer"
                   >
                     Book a Live Demo
                   </button>
                 </div>
 
                 {/* Included Header */}
-                <div className="flex items-center gap-2 py-3 border-t border-slate-200/80 text-xs font-bold text-slate-700">
-                  <CheckCircle2 size={15} className="text-[#009FA8] shrink-0" />
+                <div className="flex items-center gap-2 py-3.5 border-t border-slate-200/80 text-sm font-bold text-slate-800">
+                  <CheckCircle2 size={17} className="text-[#009FA8] shrink-0" />
                   <span>What&apos;s included in Growth:</span>
                 </div>
 
                 {/* Grouped Feature Blocks */}
-                <div className="space-y-4 pt-1 text-xs">
+                <div className="space-y-5 pt-2 text-sm">
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-slate-900 mb-1.5">
-                      <Laptop size={15} className="text-[#004098] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-2">
+                      <Laptop size={17} className="text-[#004098] shrink-0" />
                       <span>Admin &amp; Staff Panels</span>
                     </div>
-                    <ul className="space-y-1.5 text-slate-600 pl-0.5">
-                      <li className="flex items-start gap-2">
-                        <Check size={14} className="text-[#009FA8] stroke-[2.75] shrink-0 mt-0.5" />
+                    <ul className="space-y-2 text-slate-600 pl-0.5 text-[13.5px] sm:text-sm">
+                      <li className="flex items-start gap-2.5">
+                        <Check size={16} className="text-[#009FA8] stroke-[2.75] shrink-0 mt-0.5" />
                         <span>Coaching Master Admin (Web + Android APK)</span>
                       </li>
-                      <li className="flex items-start gap-2">
-                        <Check size={14} className="text-[#009FA8] stroke-[2.75] shrink-0 mt-0.5" />
+                      <li className="flex items-start gap-2.5">
+                        <Check size={16} className="text-[#009FA8] stroke-[2.75] shrink-0 mt-0.5" />
                         <span>Teacher &amp; Parent Panel (Web + Android APK)</span>
                       </li>
-                      <li className="flex items-start gap-2">
-                        <Check size={14} className="text-[#009FA8] stroke-[2.75] shrink-0 mt-0.5" />
+                      <li className="flex items-start gap-2.5">
+                        <Check size={16} className="text-[#009FA8] stroke-[2.75] shrink-0 mt-0.5" />
                         <span>Multi-staff role permissions &amp; unlimited students/branches</span>
                       </li>
                     </ul>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-slate-900 mb-1">
-                      <Globe size={15} className="text-[#004098] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
+                      <Globe size={17} className="text-[#004098] shrink-0" />
                       <span>Website &amp; Admissions CRM</span>
                     </div>
-                    <p className="text-slate-600 leading-relaxed pl-6">
+                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
                       Branded public portal (<span className="font-semibold text-slate-800">yourname.cestrix.com</span>) with walk-in inquiry &amp; lead tracking.
                     </p>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-slate-900 mb-1">
-                      <BookOpen size={15} className="text-[#004098] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
+                      <BookOpen size={17} className="text-[#004098] shrink-0" />
                       <span>Exams, Classes &amp; Records</span>
                     </div>
-                    <p className="text-slate-600 leading-relaxed pl-6">
+                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
                       Daily attendance, QR ID &amp; certificate generator, batch timetables, Zoom/Meet live classes, CBT exams, OMR sheets &amp; archived student records.
                     </p>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-slate-900 mb-1">
-                      <DollarSign size={15} className="text-[#004098] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
+                      <DollarSign size={17} className="text-[#004098] shrink-0" />
                       <span>Fees &amp; WhatsApp Reminders</span>
                     </div>
-                    <p className="text-slate-600 leading-relaxed pl-6">
+                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
                       0% platform commission, Direct UPI + PG, discount coupons &amp; 1-Click WhatsApp Reminder.
                     </p>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-slate-900 mb-1">
-                      <Layers size={15} className="text-[#004098] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
+                      <Layers size={17} className="text-[#004098] shrink-0" />
                       <span>Cloud Storage</span>
                     </div>
-                    <p className="text-slate-600 leading-relaxed pl-6">
+                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
                       15 GB encrypted cloud storage (~150 hrs lectures) across notes, tests &amp; recordings.
                     </p>
                   </div>
@@ -253,40 +253,40 @@ export const PricingPage: React.FC = () => {
             const plan = plans.find(p => p.id === 'pro') || plans[1]
             const price = billingCycle === 'YEARLY' ? plan.annualPrice : plan.monthlyPrice
             return (
-              <div className="rounded-3xl p-6 sm:p-7 bg-[#071326] border-2 border-[#009FA8]/70 flex flex-col shadow-2xl text-white relative">
+              <div className="rounded-3xl p-7 sm:p-9 bg-[#071326] border-2 border-[#009FA8]/70 flex flex-col shadow-2xl text-white relative">
                 {/* Top Eyebrow */}
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[#071326] bg-[#00D2D3] px-2.5 py-0.5 rounded-full">
+                <div className="mb-3.5 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-[#071326] bg-[#00D2D3] px-3 py-1 rounded-full">
                     <span>★</span>
                     <span>Most Popular</span>
                   </span>
-                  <span className="text-[11px] font-semibold text-[#00D2D3]">
+                  <span className="text-xs font-semibold text-[#00D2D3]">
                     Play Store App + Staff APKs
                   </span>
                 </div>
 
                 {/* Title & Subtitle */}
-                <h3 className="text-2xl font-bold text-white tracking-tight">Pro Solutions</h3>
-                <p className="text-xs text-slate-300 mt-1.5 min-h-[36px] leading-relaxed">
+                <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Pro Solutions</h3>
+                <p className="text-sm text-slate-300 mt-2 min-h-[44px] leading-relaxed">
                   Your own branded Student Mobile App on Google Play Store + automated coaching suite.
                 </p>
 
                 {/* Price Block */}
-                <div className="mt-5 min-h-[76px]">
-                  <div className="flex items-baseline gap-1.5">
+                <div className="mt-6 min-h-[84px]">
+                  <div className="flex items-baseline gap-2">
                     {billingCycle === 'YEARLY' && (
-                      <span className="text-sm text-slate-400 font-medium line-through mr-1">
+                      <span className="text-base text-slate-400 font-medium line-through mr-1">
                         ₹{plan.monthlyPrice.toLocaleString()}
                       </span>
                     )}
-                    <span className="text-4xl sm:text-5xl font-black text-[#00D2D3] tracking-tight">
+                    <span className="text-5xl sm:text-[54px] font-black text-[#00D2D3] tracking-tight leading-none">
                       ₹{price.toLocaleString()}
                     </span>
-                    <span className="text-xs text-slate-300 font-medium">
+                    <span className="text-sm text-slate-300 font-medium">
                       /month
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#00D2D3] font-medium mt-1.5">
+                  <p className="text-xs sm:text-[13px] text-[#00D2D3] font-medium mt-2">
                     {billingCycle === 'YEARLY'
                       ? 'Paid annually · ₹9,599 Play Store setup waived'
                       : 'Paid monthly · One-time ₹9,599 app setup fee'}
@@ -294,98 +294,98 @@ export const PricingPage: React.FC = () => {
                 </div>
 
                 {/* CTA Right Below Price */}
-                <div className="mt-4 mb-5 space-y-2">
+                <div className="mt-5 mb-6 space-y-2.5">
                   <button
                     type="button"
                     onClick={() => openCheckoutModal('pro')}
-                    className="w-full py-3 rounded-full bg-[#009FA8] hover:bg-[#00878F] text-white font-extrabold text-sm text-center shadow-lg transition-all cursor-pointer"
+                    className="w-full py-3.5 rounded-full bg-[#009FA8] hover:bg-[#00878F] text-white font-extrabold text-sm sm:text-base text-center shadow-lg transition-all cursor-pointer"
                   >
                     Buy Now
                   </button>
                   <button
                     type="button"
                     onClick={() => openDemoModal('pro')}
-                    className="w-full py-2 rounded-full border border-white/25 hover:bg-white/10 text-white font-semibold text-xs text-center transition-all cursor-pointer"
+                    className="w-full py-2.5 rounded-full border border-white/25 hover:bg-white/10 text-white font-semibold text-xs sm:text-sm text-center transition-all cursor-pointer"
                   >
                     Try It Free
                   </button>
                 </div>
 
                 {/* Included Header */}
-                <div className="flex items-center gap-2 py-3 border-t border-slate-700/80 text-xs font-bold text-[#00D2D3]">
-                  <CheckCircle2 size={15} className="text-[#00D2D3] shrink-0" />
+                <div className="flex items-center gap-2 py-3.5 border-t border-slate-700/80 text-sm font-bold text-[#00D2D3]">
+                  <CheckCircle2 size={17} className="text-[#00D2D3] shrink-0" />
                   <span>Everything in Growth, and:</span>
                 </div>
 
                 {/* Grouped Feature Blocks */}
-                <div className="space-y-4 pt-1 text-xs">
+                <div className="space-y-5 pt-2 text-sm">
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-white mb-1.5">
-                      <Smartphone size={15} className="text-[#00D2D3] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-white mb-2">
+                      <Smartphone size={17} className="text-[#00D2D3] shrink-0" />
                       <span>Your Branded Play Store App</span>
                     </div>
-                    <ul className="space-y-1.5 text-slate-200 pl-0.5">
-                      <li className="flex items-start gap-2">
-                        <Check size={14} className="text-[#00D2D3] stroke-[2.75] shrink-0 mt-0.5" />
+                    <ul className="space-y-2 text-slate-200 pl-0.5 text-[13.5px] sm:text-sm">
+                      <li className="flex items-start gap-2.5">
+                        <Check size={16} className="text-[#00D2D3] stroke-[2.75] shrink-0 mt-0.5" />
                         <span>Dedicated Student App published on Google Play Store</span>
                       </li>
-                      <li className="flex items-start gap-2">
-                        <Check size={14} className="text-[#00D2D3] stroke-[2.75] shrink-0 mt-0.5" />
+                      <li className="flex items-start gap-2.5">
+                        <Check size={16} className="text-[#00D2D3] stroke-[2.75] shrink-0 mt-0.5" />
                         <span>In-app encrypted offline lecture downloads</span>
                       </li>
-                      <li className="flex items-start gap-2">
-                        <Check size={14} className="text-[#00D2D3] stroke-[2.75] shrink-0 mt-0.5" />
+                      <li className="flex items-start gap-2.5">
+                        <Check size={16} className="text-[#00D2D3] stroke-[2.75] shrink-0 mt-0.5" />
                         <span>Admin, Teacher &amp; Parent Android APKs</span>
                       </li>
                     </ul>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-white mb-1">
-                      <Globe size={15} className="text-[#00D2D3] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-white mb-1">
+                      <Globe size={17} className="text-[#00D2D3] shrink-0" />
                       <span>Custom Domain Website</span>
                     </div>
-                    <p className="text-slate-300 leading-relaxed pl-6">
+                    <p className="text-[13.5px] sm:text-sm text-slate-300 leading-relaxed pl-[26px]">
                       Connect your own domain (<span className="font-semibold text-white">yourcoaching.com</span>) with course storefront.
                     </p>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-white mb-1">
-                      <ShieldCheck size={15} className="text-[#00D2D3] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-white mb-1">
+                      <ShieldCheck size={17} className="text-[#00D2D3] shrink-0" />
                       <span>Biometric Sync &amp; Staff Controls</span>
                     </div>
-                    <p className="text-slate-300 leading-relaxed pl-6">
+                    <p className="text-[13.5px] sm:text-sm text-slate-300 leading-relaxed pl-[26px]">
                       Fingerprint/face biometric machine attendance sync &amp; granular zero-fee-leak staff permissions.
                     </p>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-white mb-1">
-                      <Award size={15} className="text-[#00D2D3] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-white mb-1">
+                      <Award size={17} className="text-[#00D2D3] shrink-0" />
                       <span>AI Doubt Solver &amp; Analytics</span>
                     </div>
-                    <p className="text-slate-300 leading-relaxed pl-6">
+                    <p className="text-[13.5px] sm:text-sm text-slate-300 leading-relaxed pl-[26px]">
                       Student photo-snap AI doubt solver, Error Notebook &amp; rank percentile analytics.
                     </p>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-white mb-1">
-                      <Users size={15} className="text-[#00D2D3] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-white mb-1">
+                      <Users size={17} className="text-[#00D2D3] shrink-0" />
                       <span>Automation &amp; VIP Support</span>
                     </div>
-                    <p className="text-slate-300 leading-relaxed pl-6">
+                    <p className="text-[13.5px] sm:text-sm text-slate-300 leading-relaxed pl-[26px]">
                       Auto WhatsApp Reminder + App Push notifications with priority dedicated support.
                     </p>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-white mb-1">
-                      <Layers size={15} className="text-[#00D2D3] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-white mb-1">
+                      <Layers size={17} className="text-[#00D2D3] shrink-0" />
                       <span>Cloud Storage</span>
                     </div>
-                    <p className="text-slate-300 leading-relaxed pl-6">
+                    <p className="text-[13.5px] sm:text-sm text-slate-300 leading-relaxed pl-[26px]">
                       35 GB encrypted cloud storage (~350 hrs of HD lectures).
                     </p>
                   </div>
@@ -398,111 +398,111 @@ export const PricingPage: React.FC = () => {
           {(() => {
             const plan = plans.find(p => p.id === 'custom') || plans.find(p => p.id === 'enterprise') || plans[2]
             return (
-              <div className="rounded-3xl p-6 sm:p-7 bg-[#F8FAFC] border border-slate-200 text-slate-900 flex flex-col shadow-2xs hover:shadow-md transition-all">
+              <div className="rounded-3xl p-7 sm:p-9 bg-[#F8FAFC] border border-slate-200 text-slate-900 flex flex-col shadow-2xs hover:shadow-md transition-all">
                 {/* Top Eyebrow */}
-                <div className="mb-3">
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#004098] bg-blue-50 border border-blue-200/80 px-2.5 py-0.5 rounded-full">
+                <div className="mb-3.5">
+                  <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#004098] bg-blue-50 border border-blue-200/80 px-3 py-1 rounded-full">
                     {plan.badge}
                   </span>
                 </div>
 
                 {/* Title & Subtitle */}
-                <h3 className="text-2xl font-bold text-slate-900 tracking-tight">Custom</h3>
-                <p className="text-xs text-slate-600 mt-1.5 min-h-[36px] leading-relaxed">
+                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Custom</h3>
+                <p className="text-sm text-slate-600 mt-2 min-h-[44px] leading-relaxed">
                   Custom APKs, iOS apps &amp; dedicated infrastructure for multi-campus coaching networks.
                 </p>
 
                 {/* Price Block */}
-                <div className="mt-5 min-h-[76px]">
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                <div className="mt-6 min-h-[84px]">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-4xl sm:text-[42px] font-black text-slate-900 tracking-tight leading-none">
                       Custom Quote
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-2">
+                  <p className="text-xs sm:text-[13px] text-slate-500 mt-2.5">
                     Tailored to your campus size, branches &amp; custom modules
                   </p>
                 </div>
 
                 {/* CTA Right Below Price */}
-                <div className="mt-4 mb-5 space-y-2">
+                <div className="mt-5 mb-6 space-y-2.5">
                   <button
                     type="button"
                     onClick={() => openDemoModal('custom')}
-                    className="w-full py-3 rounded-full bg-slate-900 hover:bg-black text-white font-bold text-sm text-center shadow-sm transition-all cursor-pointer"
+                    className="w-full py-3.5 rounded-full bg-slate-900 hover:bg-black text-white font-bold text-sm sm:text-base text-center shadow-sm transition-all cursor-pointer"
                   >
                     Contact Enterprise
                   </button>
                   <button
                     type="button"
                     onClick={() => openDemoModal('custom')}
-                    className="w-full py-2 rounded-full border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs text-center transition-all cursor-pointer"
+                    className="w-full py-2.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm text-center transition-all cursor-pointer"
                   >
                     Request Custom Proposal
                   </button>
                 </div>
 
                 {/* Included Header */}
-                <div className="flex items-center gap-2 py-3 border-t border-slate-200/80 text-xs font-bold text-[#004098]">
-                  <CheckCircle2 size={15} className="text-[#004098] shrink-0" />
+                <div className="flex items-center gap-2 py-3.5 border-t border-slate-200/80 text-sm font-bold text-[#004098]">
+                  <CheckCircle2 size={17} className="text-[#004098] shrink-0" />
                   <span>Everything in Pro Solutions, and:</span>
                 </div>
 
                 {/* Grouped Feature Blocks */}
-                <div className="space-y-4 pt-1 text-xs">
+                <div className="space-y-5 pt-2 text-sm">
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-slate-900 mb-1.5">
-                      <Smartphone size={15} className="text-[#004098] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-2">
+                      <Smartphone size={17} className="text-[#004098] shrink-0" />
                       <span>Android + Apple iOS Suite</span>
                     </div>
-                    <ul className="space-y-1.5 text-slate-600 pl-0.5">
-                      <li className="flex items-start gap-2">
-                        <Check size={14} className="text-[#004098] stroke-[2.75] shrink-0 mt-0.5" />
+                    <ul className="space-y-2 text-slate-600 pl-0.5 text-[13.5px] sm:text-sm">
+                      <li className="flex items-start gap-2.5">
+                        <Check size={16} className="text-[#004098] stroke-[2.75] shrink-0 mt-0.5" />
                         <span>Play Store Android App + Apple App Store iOS App</span>
                       </li>
-                      <li className="flex items-start gap-2">
-                        <Check size={14} className="text-[#004098] stroke-[2.75] shrink-0 mt-0.5" />
+                      <li className="flex items-start gap-2.5">
+                        <Check size={16} className="text-[#004098] stroke-[2.75] shrink-0 mt-0.5" />
                         <span>Custom APKs for multi-branch admins &amp; faculty</span>
                       </li>
                     </ul>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-slate-900 mb-1">
-                      <Globe size={15} className="text-[#004098] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
+                      <Globe size={17} className="text-[#004098] shrink-0" />
                       <span>Free Custom Domain Included</span>
                     </div>
-                    <p className="text-slate-600 leading-relaxed pl-6">
+                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
                       Complimentary <span className="font-semibold text-slate-800">.com / .in</span> domain with centralized multi-campus web portals.
                     </p>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-slate-900 mb-1">
-                      <DollarSign size={15} className="text-[#004098] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
+                      <DollarSign size={17} className="text-[#004098] shrink-0" />
                       <span>Custom Payment Gateway (T+0)</span>
                     </div>
-                    <p className="text-slate-600 leading-relaxed pl-6">
+                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
                       Connect your own Razorpay, Cashfree, or PayU account for direct same-day bank settlement.
                     </p>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-slate-900 mb-1">
-                      <Building2 size={15} className="text-[#004098] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
+                      <Building2 size={17} className="text-[#004098] shrink-0" />
                       <span>Franchise Control &amp; 24/7 SLA</span>
                     </div>
-                    <p className="text-slate-600 leading-relaxed pl-6">
+                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
                       Multi-campus hierarchy, custom ERP/API integrations, and a dedicated account manager.
                     </p>
                   </div>
 
                   <div>
-                    <div className="flex items-center gap-2 font-bold text-slate-900 mb-1">
-                      <Layers size={15} className="text-[#004098] shrink-0" />
+                    <div className="flex items-center gap-2.5 font-bold text-[15px] text-slate-900 mb-1">
+                      <Layers size={17} className="text-[#004098] shrink-0" />
                       <span>Scalable Cloud Storage</span>
                     </div>
-                    <p className="text-slate-600 leading-relaxed pl-6">
+                    <p className="text-[13.5px] sm:text-sm text-slate-600 leading-relaxed pl-[26px]">
                       Dedicated CDN bandwidth with 100 GB to Multi-TB scalable lecture storage.
                     </p>
                   </div>

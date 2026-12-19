@@ -21,13 +21,13 @@ export const PricingPreviewSection: React.FC = () => {
         </div>
 
         {/* 3 Pricing Cards matching reference pattern */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
           {PRICING_PLANS.map((plan) => {
             const isPro = plan.id === 'pro'
             return (
               <div
                 key={plan.id}
-                className={`rounded-3xl p-6 sm:p-7 flex flex-col transition-all duration-300 ${
+                className={`rounded-3xl p-7 sm:p-8 flex flex-col transition-all duration-300 ${
                   isPro
                     ? 'bg-[#071326] text-white border-2 border-[#009FA8]/70 shadow-2xl relative z-10'
                     : 'bg-[#F8FAFC] text-slate-900 border border-slate-200 shadow-sm hover:shadow-md'
@@ -35,7 +35,7 @@ export const PricingPreviewSection: React.FC = () => {
               >
                 {isPro && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                    <span className="bg-[#009FA8] text-white font-extrabold text-[10px] px-3.5 py-1 rounded-full uppercase tracking-wider shadow-lg flex items-center gap-1">
+                    <span className="bg-[#009FA8] text-white font-extrabold text-[11px] px-4 py-1 rounded-full uppercase tracking-wider shadow-lg flex items-center gap-1">
                       <span>★</span>
                       <span>MOST POPULAR</span>
                     </span>
@@ -43,67 +43,67 @@ export const PricingPreviewSection: React.FC = () => {
                 )}
 
                 <div>
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center justify-between mb-3.5">
                     <span
-                      className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                      className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
                         isPro ? 'bg-white/10 text-[#00D2D3] border border-white/10' : plan.badgeClass
                       }`}
                     >
                       {plan.badge}
                     </span>
-                    <span className={`text-[11px] font-medium ${isPro ? 'text-slate-400' : 'text-slate-500'}`}>
+                    <span className={`text-xs font-medium ${isPro ? 'text-slate-400' : 'text-slate-500'}`}>
                       {plan.branchesText}
                     </span>
                   </div>
 
-                  <h3 className={`text-xl sm:text-2xl font-bold tracking-tight ${isPro ? 'text-white' : 'text-slate-900'}`}>
+                  <h3 className={`text-2xl sm:text-3xl font-bold tracking-tight ${isPro ? 'text-white' : 'text-slate-900'}`}>
                     {plan.name}
                   </h3>
-                  <p className={`text-xs mt-1 min-h-[34px] leading-relaxed ${isPro ? 'text-slate-300' : 'text-slate-500'}`}>
+                  <p className={`text-sm mt-2 min-h-[42px] leading-relaxed ${isPro ? 'text-slate-300' : 'text-slate-600'}`}>
                     {plan.subtitle}
                   </p>
 
-                  <div className="mt-4 mb-4 min-h-[64px]">
+                  <div className="mt-5 mb-5 min-h-[72px]">
                     {plan.isEnterprise ? (
                       <>
                         <div className="flex items-baseline gap-1">
-                          <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                          <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                             Custom Quote
                           </span>
                         </div>
-                        <div className="text-[11px] text-slate-400 font-medium mt-1">
+                        <div className="text-xs text-slate-500 font-medium mt-1.5">
                           Tailored to your campus size &amp; branches
                         </div>
                       </>
                     ) : plan.annualPrice === 0 && plan.monthlyPrice === 0 ? (
                       <>
-                        <div className="flex items-baseline gap-1.5">
-                          <span className="text-3xl sm:text-4xl font-extrabold text-emerald-600 tracking-tight">
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-4xl sm:text-5xl font-extrabold text-emerald-600 tracking-tight">
                             Free
                           </span>
-                          <span className="text-xs font-semibold text-slate-500">
+                          <span className="text-sm font-semibold text-slate-500">
                             (₹0/mo)
                           </span>
                         </div>
-                        <div className="text-[11px] font-semibold mt-1 text-[#009FA8]">
+                        <div className="text-xs font-semibold mt-1.5 text-[#009FA8]">
                           100% Free Forever · No Credit Card Required
                         </div>
                       </>
                     ) : (
                       <>
-                        <div className="flex items-baseline gap-1">
+                        <div className="flex items-baseline gap-1.5">
                           <span
-                            className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
+                            className={`text-4xl sm:text-5xl font-extrabold tracking-tight ${
                               isPro ? 'text-[#00D2D3]' : 'text-slate-900'
                             }`}
                           >
                             ₹{plan.annualPrice.toLocaleString()}
                           </span>
-                          <span className={`text-xs font-medium ${isPro ? 'text-slate-400' : 'text-slate-500'}`}>
+                          <span className={`text-sm font-medium ${isPro ? 'text-slate-400' : 'text-slate-500'}`}>
                             /mo
                           </span>
                         </div>
-                        <div className={`text-[11px] font-semibold mt-1 ${isPro ? 'text-[#00D2D3]' : 'text-[#009FA8]'}`}>
+                        <div className={`text-xs font-semibold mt-1.5 ${isPro ? 'text-[#00D2D3]' : 'text-[#009FA8]'}`}>
                           Billed Annually · ₹{plan.monthlyPrice.toLocaleString()}/mo on monthly
                         </div>
                       </>
@@ -111,10 +111,10 @@ export const PricingPreviewSection: React.FC = () => {
                   </div>
 
                   {/* CTA Pill Right Below Price */}
-                  <div className="mb-5">
+                  <div className="mb-6">
                     <Link
                       to={plan.ctaLink}
-                      className={`w-full py-2.5 rounded-full font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 ${
+                      className={`w-full py-3 rounded-full font-bold text-sm transition-all flex items-center justify-center gap-1.5 ${
                         isPro
                           ? 'bg-[#009FA8] hover:bg-[#00878F] text-white shadow-lg'
                           : plan.id === 'growth'
@@ -123,13 +123,13 @@ export const PricingPreviewSection: React.FC = () => {
                       }`}
                     >
                       <span>{plan.ctaText}</span>
-                      <ArrowRight size={14} />
+                      <ArrowRight size={15} />
                     </Link>
                   </div>
 
                   {/* Capacity Info Box */}
                   <div
-                    className={`p-3 rounded-xl text-xs space-y-1 mb-4 border ${
+                    className={`p-3.5 rounded-xl text-xs sm:text-[13px] space-y-1.5 mb-5 border ${
                       isPro ? 'bg-white/5 border-white/10 text-slate-300' : 'bg-white border-slate-200/80 text-slate-700'
                     }`}
                   >
@@ -151,23 +151,23 @@ export const PricingPreviewSection: React.FC = () => {
 
                   {/* Diff Tag */}
                   <div
-                    className={`text-[11px] font-bold uppercase tracking-wider mb-2 pt-3 border-t ${
-                      isPro ? 'border-slate-800 text-[#38BDF8]' : 'border-slate-200/80 text-slate-600'
+                    className={`text-xs font-bold uppercase tracking-wider mb-3 pt-3.5 border-t ${
+                      isPro ? 'border-slate-800 text-[#38BDF8]' : 'border-slate-200/80 text-slate-700'
                     }`}
                   >
                     {plan.diffTag}
                   </div>
 
                   {/* Features */}
-                  <div className={`space-y-2 text-xs ${isPro ? 'text-slate-200' : 'text-slate-700'}`}>
+                  <div className={`space-y-2.5 text-[13.5px] sm:text-sm ${isPro ? 'text-slate-200' : 'text-slate-700'}`}>
                     {plan.features.slice(0, 6).map((feat, fIdx) => (
-                      <div key={fIdx} className="flex items-start gap-2">
+                      <div key={fIdx} className="flex items-start gap-2.5">
                         <Check
-                          className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
+                          className={`w-4 h-4 shrink-0 mt-0.5 ${
                             isPro ? 'text-[#00D2D3]' : plan.id === 'growth' ? 'text-[#009FA8]' : 'text-[#004098]'
                           }`}
                         />
-                        <span className="leading-tight">{feat}</span>
+                        <span className="leading-snug">{feat}</span>
                       </div>
                     ))}
                   </div>
