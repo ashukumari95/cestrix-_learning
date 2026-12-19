@@ -27,10 +27,10 @@ export const PricingPreviewSection: React.FC = () => {
             return (
               <div
                 key={plan.id}
-                className={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
+                className={`rounded-3xl p-6 sm:p-7 flex flex-col transition-all duration-300 ${
                   isPro
-                    ? 'bg-[#071326] text-white border-2 border-[#009FA8]/60 shadow-2xl relative scale-[1.02] z-10'
-                    : 'bg-white text-slate-900 border border-slate-200 shadow-sm hover:shadow-md'
+                    ? 'bg-[#071326] text-white border-2 border-[#009FA8]/70 shadow-2xl relative z-10'
+                    : 'bg-[#F8FAFC] text-slate-900 border border-slate-200 shadow-sm hover:shadow-md'
                 }`}
               >
                 {isPro && (
@@ -63,7 +63,7 @@ export const PricingPreviewSection: React.FC = () => {
                     {plan.subtitle}
                   </p>
 
-                  <div className={`my-4 py-3 border-y ${isPro ? 'border-slate-800' : 'border-slate-100'}`}>
+                  <div className="mt-4 mb-4 min-h-[64px]">
                     {plan.isEnterprise ? (
                       <>
                         <div className="flex items-baseline gap-1">
@@ -72,7 +72,7 @@ export const PricingPreviewSection: React.FC = () => {
                           </span>
                         </div>
                         <div className="text-[11px] text-slate-400 font-medium mt-1">
-                          Tailored to your campus size & branches
+                          Tailored to your campus size &amp; branches
                         </div>
                       </>
                     ) : plan.annualPrice === 0 && plan.monthlyPrice === 0 ? (
@@ -110,10 +110,27 @@ export const PricingPreviewSection: React.FC = () => {
                     )}
                   </div>
 
+                  {/* CTA Pill Right Below Price */}
+                  <div className="mb-5">
+                    <Link
+                      to={plan.ctaLink}
+                      className={`w-full py-2.5 rounded-full font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 ${
+                        isPro
+                          ? 'bg-[#009FA8] hover:bg-[#00878F] text-white shadow-lg'
+                          : plan.id === 'growth'
+                          ? 'bg-[#004098] hover:bg-[#003070] text-white shadow-sm'
+                          : 'bg-slate-900 hover:bg-black text-white shadow-md'
+                      }`}
+                    >
+                      <span>{plan.ctaText}</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                  </div>
+
                   {/* Capacity Info Box */}
                   <div
                     className={`p-3 rounded-xl text-xs space-y-1 mb-4 border ${
-                      isPro ? 'bg-white/5 border-white/10 text-slate-300' : 'bg-slate-50 border-slate-100 text-slate-700'
+                      isPro ? 'bg-white/5 border-white/10 text-slate-300' : 'bg-white border-slate-200/80 text-slate-700'
                     }`}
                   >
                     <div className="flex justify-between">
@@ -125,17 +142,17 @@ export const PricingPreviewSection: React.FC = () => {
                       <span className={isPro ? 'text-white' : 'font-medium text-slate-800'}>{plan.storageText}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className={isPro ? 'font-medium text-slate-300' : 'font-semibold text-slate-900'}>App & Web:</span>
+                      <span className={isPro ? 'font-medium text-slate-300' : 'font-semibold text-slate-900'}>App &amp; Web:</span>
                       <span className={isPro ? 'font-bold text-[#00D2D3]' : 'font-semibold text-slate-800'}>
-                        {plan.id === 'growth' ? 'Web Panels (No App)' : plan.id === 'pro' ? 'Play Store App + Staff APKs' : 'Full Custom Suite'}
+                        {plan.id === 'growth' ? 'Web + Staff APKs' : plan.id === 'pro' ? 'Play Store App + Staff APKs' : 'Full Custom Suite'}
                       </span>
                     </div>
                   </div>
 
                   {/* Diff Tag */}
                   <div
-                    className={`text-[11px] font-bold uppercase tracking-wider mb-2 ${
-                      isPro ? 'text-[#38BDF8]' : 'text-slate-600'
+                    className={`text-[11px] font-bold uppercase tracking-wider mb-2 pt-3 border-t ${
+                      isPro ? 'border-slate-800 text-[#38BDF8]' : 'border-slate-200/80 text-slate-600'
                     }`}
                   >
                     {plan.diffTag}
@@ -143,7 +160,7 @@ export const PricingPreviewSection: React.FC = () => {
 
                   {/* Features */}
                   <div className={`space-y-2 text-xs ${isPro ? 'text-slate-200' : 'text-slate-700'}`}>
-                    {plan.features.slice(0, 5).map((feat, fIdx) => (
+                    {plan.features.slice(0, 6).map((feat, fIdx) => (
                       <div key={fIdx} className="flex items-start gap-2">
                         <Check
                           className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
@@ -154,22 +171,6 @@ export const PricingPreviewSection: React.FC = () => {
                       </div>
                     ))}
                   </div>
-                </div>
-
-                <div className="pt-6">
-                  <Link
-                    to={plan.ctaLink}
-                    className={`w-full py-3 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 ${
-                      isPro
-                        ? 'bg-[#009FA8] hover:bg-[#00878F] text-white shadow-lg'
-                        : plan.id === 'growth'
-                        ? 'bg-[#004098] hover:bg-[#003070] text-white shadow-sm'
-                        : 'bg-slate-900 hover:bg-black text-white shadow-md'
-                    }`}
-                  >
-                    <span>{plan.ctaText}</span>
-                    <ArrowRight size={14} />
-                  </Link>
                 </div>
               </div>
             )
