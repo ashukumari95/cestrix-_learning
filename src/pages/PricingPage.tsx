@@ -26,6 +26,20 @@ export const PricingPage: React.FC = () => {
       icon: Building2,
       items: [
         {
+          name: 'Student Mobile App (Play Store)',
+          desc: 'Dedicated branded mobile application for students published on Google Play Store',
+          growth: false,
+          pro: 'Your Play Store App',
+          enterprise: 'Play Store + iOS App'
+        },
+        {
+          name: 'Website & Domain',
+          desc: 'Branded public portal with course listings and online admission inquiry forms',
+          growth: 'yourname.cestrix.com',
+          pro: 'yourcoaching.com',
+          enterprise: 'yourcoaching.com (Domain Included)'
+        },
+        {
           name: 'Coaching Master Admin Panel',
           desc: 'Central command for Director & Management: fee records, analytics, admissions, staff control & branches',
           growth: 'Web Browser Panel',
